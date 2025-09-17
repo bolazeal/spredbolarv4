@@ -1,0 +1,1772 @@
+{
+  "file": {
+    "id": "Ffh08ESQ6fpuBpEOACJpFa",
+    "name": "Spred"
+  },
+  "targetNode": {
+    "id": "38:18",
+    "name": "Home Page"
+  },
+  "designTokens": {
+    "colors": {
+      "background": "#343333"
+    },
+    "typography": {},
+    "spacing": {},
+    "layout": {}
+  },
+  "components": [
+    {
+      "id": "38:18",
+      "name": "Home Page",
+      "type": "FRAME",
+      "colors": {
+        "background": "#343333"
+      },
+      "typography": {},
+      "spacing": {},
+      "layout": {
+        "width": 412,
+        "height": 909
+      },
+      "children": [
+        {
+          "id": "38:19",
+          "name": "Frame 348",
+          "type": "FRAME",
+          "colors": {},
+          "typography": {},
+          "spacing": {},
+          "layout": {
+            "width": 412,
+            "height": 788
+          },
+          "children": [
+            {
+              "id": "38:20",
+              "name": "Frame 347",
+              "type": "FRAME",
+              "colors": {},
+              "typography": {},
+              "spacing": {},
+              "layout": {
+                "width": 412,
+                "height": 787
+              },
+              "children": [
+                {
+                  "id": "38:21",
+                  "name": "film box",
+                  "type": "FRAME",
+                  "colors": {},
+                  "typography": {},
+                  "spacing": {},
+                  "layout": {
+                    "width": 380,
+                    "height": 210
+                  },
+                  "children": [
+                    {
+                      "id": "38:22",
+                      "name": "#filmes",
+                      "type": "FRAME",
+                      "colors": {},
+                      "typography": {},
+                      "spacing": {},
+                      "layout": {
+                        "width": 379,
+                        "height": 210
+                      },
+                      "children": [
+                        {
+                          "id": "38:23",
+                          "name": "Group 38386",
+                          "type": "GROUP",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 380,
+                            "height": 210
+                          },
+                          "children": [
+                            {
+                              "id": "38:24",
+                              "name": "Group 38382",
+                              "type": "GROUP",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 380,
+                                "height": 210,
+                                "borderRadius": 5
+                              },
+                              "children": [
+                                {
+                                  "id": "38:25",
+                                  "name": "the-witcher",
+                                  "type": "RECTANGLE",
+                                  "colors": {},
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 380,
+                                    "height": 210,
+                                    "borderRadius": 5
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "38:26",
+                              "name": "Frame 342",
+                              "type": "FRAME",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 137,
+                                "height": 49
+                              },
+                              "children": [
+                                {
+                                  "id": "38:27",
+                                  "name": "FILM TITLE",
+                                  "type": "FRAME",
+                                  "colors": {},
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 137,
+                                    "height": 29.849056243896484
+                                  },
+                                  "children": [
+                                    {
+                                      "id": "38:28",
+                                      "name": "MERRY MEN 2",
+                                      "type": "TEXT",
+                                      "colors": {
+                                        "background": "#ffffff"
+                                      },
+                                      "typography": {
+                                        "fontFamily": "Roboto",
+                                        "fontSize": 20,
+                                        "fontWeight": 800,
+                                        "lineHeight": 20,
+                                        "letterSpacing": 0
+                                      },
+                                      "spacing": {},
+                                      "layout": {
+                                        "width": 137,
+                                        "height": 20.849056243896484
+                                      }
+                                    },
+                                    {
+                                      "id": "38:29",
+                                      "name": "ACTION, COMEDY",
+                                      "type": "TEXT",
+                                      "colors": {
+                                        "background": "#ffffff"
+                                      },
+                                      "typography": {
+                                        "fontFamily": "Roboto",
+                                        "fontSize": 8,
+                                        "fontWeight": 500,
+                                        "lineHeight": 9,
+                                        "letterSpacing": 0
+                                      },
+                                      "spacing": {},
+                                      "layout": {
+                                        "width": 137,
+                                        "height": 9
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "38:30",
+                                  "name": "WATCH NOW LAYER",
+                                  "type": "FRAME",
+                                  "colors": {},
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 90,
+                                    "height": 28
+                                  },
+                                  "children": [
+                                    {
+                                      "id": "38:31",
+                                      "name": "WATCH NOW",
+                                      "type": "FRAME",
+                                      "colors": {
+                                        "background": "#f45303"
+                                      },
+                                      "typography": {},
+                                      "spacing": {
+                                        "padding": {
+                                          "left": 6,
+                                          "right": 6
+                                        }
+                                      },
+                                      "layout": {
+                                        "width": 63,
+                                        "height": 16
+                                      },
+                                      "children": [
+                                        {
+                                          "id": "38:32",
+                                          "name": "WATCH NOW",
+                                          "type": "TEXT",
+                                          "colors": {
+                                            "background": "#ffffff"
+                                          },
+                                          "typography": {
+                                            "fontFamily": "Roboto",
+                                            "fontSize": 8,
+                                            "fontWeight": 500,
+                                            "lineHeight": 20,
+                                            "letterSpacing": 0
+                                          },
+                                          "spacing": {},
+                                          "layout": {
+                                            "width": 48,
+                                            "height": 20
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "id": "38:33",
+                                      "name": "Plus",
+                                      "type": "FRAME",
+                                      "colors": {
+                                        "background": "#ffffff"
+                                      },
+                                      "typography": {},
+                                      "spacing": {},
+                                      "layout": {
+                                        "width": 14.840476036071777,
+                                        "height": 14.996691703796387
+                                      },
+                                      "children": [
+                                        {
+                                          "id": "38:34",
+                                          "name": "Vector",
+                                          "type": "VECTOR",
+                                          "colors": {
+                                            "background": "#f45303"
+                                          },
+                                          "typography": {},
+                                          "spacing": {},
+                                          "layout": {
+                                            "width": 14.840476036071777,
+                                            "height": 14.996691703796387
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "38:35",
+                          "name": "Group 38383",
+                          "type": "GROUP",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 380,
+                            "height": 210
+                          },
+                          "children": [
+                            {
+                              "id": "38:36",
+                              "name": "Group 38382",
+                              "type": "GROUP",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 380,
+                                "height": 210,
+                                "borderRadius": 5
+                              },
+                              "children": [
+                                {
+                                  "id": "38:37",
+                                  "name": "the-witcher",
+                                  "type": "RECTANGLE",
+                                  "colors": {},
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 380,
+                                    "height": 210,
+                                    "borderRadius": 5
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "38:38",
+                              "name": "BLESSED WAY",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 20,
+                                "fontWeight": 800,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 106.55709075927734,
+                                "height": 20.809619903564453
+                              }
+                            },
+                            {
+                              "id": "38:39",
+                              "name": "DRAMA, COMEDY",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 8,
+                                "fontWeight": 300,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 52.05842208862305,
+                                "height": 20.809619903564453
+                              }
+                            },
+                            {
+                              "id": "38:40",
+                              "name": "Plus",
+                              "type": "FRAME",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 33.34992980957031,
+                                "height": 42.65972137451172
+                              },
+                              "children": [
+                                {
+                                  "id": "38:41",
+                                  "name": "Vector",
+                                  "type": "VECTOR",
+                                  "colors": {
+                                    "background": "#f45303"
+                                  },
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 13.895805358886719,
+                                    "height": 17.774885177612305
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "38:42",
+                              "name": "Rectangle 634",
+                              "type": "RECTANGLE",
+                              "colors": {
+                                "background": "#f45303"
+                              },
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 49.618186950683594,
+                                "height": 15.607215881347656
+                              }
+                            },
+                            {
+                              "id": "38:43",
+                              "name": "WATCH NOW",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 8,
+                                "fontWeight": 500,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 39.043819427490234,
+                                "height": 20.809619903564453
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "38:44",
+                          "name": "Group 38384",
+                          "type": "GROUP",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 380,
+                            "height": 210
+                          },
+                          "children": [
+                            {
+                              "id": "38:45",
+                              "name": "Group 38382",
+                              "type": "GROUP",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 380,
+                                "height": 210,
+                                "borderRadius": 5
+                              },
+                              "children": [
+                                {
+                                  "id": "38:46",
+                                  "name": "the-witcher",
+                                  "type": "RECTANGLE",
+                                  "colors": {},
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 380,
+                                    "height": 210,
+                                    "borderRadius": 5
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "38:47",
+                              "name": "HERO WISDOM",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 20,
+                                "fontWeight": 800,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 131.70889282226562,
+                                "height": 20.809619903564453
+                              }
+                            },
+                            {
+                              "id": "38:48",
+                              "name": "ACTION, ADVENTURE",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 8,
+                                "fontWeight": 300,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 94.51776885986328,
+                                "height": 20.96027946472168
+                              }
+                            },
+                            {
+                              "id": "38:49",
+                              "name": "Plus",
+                              "type": "FRAME",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 41.221866607666016,
+                                "height": 42.65972137451172
+                              },
+                              "children": [
+                                {
+                                  "id": "38:50",
+                                  "name": "Vector",
+                                  "type": "VECTOR",
+                                  "colors": {
+                                    "background": "#f45303"
+                                  },
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 17.175779342651367,
+                                    "height": 17.774885177612305
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "38:51",
+                              "name": "Rectangle 634",
+                              "type": "RECTANGLE",
+                              "colors": {
+                                "background": "#f45303"
+                              },
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 61.33009338378906,
+                                "height": 15.607215881347656
+                              }
+                            },
+                            {
+                              "id": "38:52",
+                              "name": "WATCH NOW",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 8,
+                                "fontWeight": 500,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 48.259742736816406,
+                                "height": 20.809619903564453
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "38:53",
+                          "name": "Group 38385",
+                          "type": "GROUP",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 380,
+                            "height": 210
+                          },
+                          "children": [
+                            {
+                              "id": "38:54",
+                              "name": "Group 38382",
+                              "type": "GROUP",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 380,
+                                "height": 210,
+                                "borderRadius": 5
+                              },
+                              "children": [
+                                {
+                                  "id": "38:55",
+                                  "name": "the-witcher",
+                                  "type": "RECTANGLE",
+                                  "colors": {},
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 380,
+                                    "height": 210,
+                                    "borderRadius": 5
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "38:56",
+                              "name": "AJALA MILLIONS",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 20,
+                                "fontWeight": 800,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 131.70889282226562,
+                                "height": 20.809619903564453
+                              }
+                            },
+                            {
+                              "id": "38:57",
+                              "name": "DRAMA, ROMANCE",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 8,
+                                "fontWeight": 300,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 119.59391021728516,
+                                "height": 20.96027946472168
+                              }
+                            },
+                            {
+                              "id": "38:58",
+                              "name": "Plus",
+                              "type": "FRAME",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 41.221866607666016,
+                                "height": 42.65972137451172
+                              },
+                              "children": [
+                                {
+                                  "id": "38:59",
+                                  "name": "Vector",
+                                  "type": "VECTOR",
+                                  "colors": {
+                                    "background": "#f45303"
+                                  },
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 17.175779342651367,
+                                    "height": 17.774885177612305
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "38:60",
+                              "name": "Rectangle 634",
+                              "type": "RECTANGLE",
+                              "colors": {
+                                "background": "#f45303"
+                              },
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 61.33009338378906,
+                                "height": 15.607215881347656
+                              }
+                            },
+                            {
+                              "id": "38:61",
+                              "name": "WATCH NOW",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#ffffff"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 8,
+                                "fontWeight": 500,
+                                "lineHeight": 20,
+                                "letterSpacing": 0
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 48.259742736816406,
+                                "height": 20.809619903564453
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "38:62",
+                  "name": "Frame 343",
+                  "type": "FRAME",
+                  "colors": {},
+                  "typography": {},
+                  "spacing": {},
+                  "layout": {
+                    "width": 412,
+                    "height": 199
+                  },
+                  "children": [
+                    {
+                      "id": "38:63",
+                      "name": "TOP LETTER",
+                      "type": "FRAME",
+                      "colors": {
+                        "background": "#464646"
+                      },
+                      "typography": {},
+                      "spacing": {
+                        "padding": {
+                          "left": 17,
+                          "right": 5,
+                          "top": 1,
+                          "bottom": 1
+                        }
+                      },
+                      "layout": {
+                        "width": 412,
+                        "height": 18
+                      },
+                      "children": [
+                        {
+                          "id": "38:64",
+                          "name": "TOP SPRED ORIGINALS",
+                          "type": "TEXT",
+                          "colors": {
+                            "background": "#ffffff"
+                          },
+                          "typography": {
+                            "fontFamily": "Roboto",
+                            "fontSize": 14,
+                            "fontWeight": 700,
+                            "lineHeight": 20,
+                            "letterSpacing": -0.23999999463558197
+                          },
+                          "spacing": {},
+                          "layout": {
+                            "width": 267,
+                            "height": 20
+                          }
+                        },
+                        {
+                          "id": "38:65",
+                          "name": "Frame 350",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 99,
+                            "height": 24
+                          },
+                          "children": [
+                            {
+                              "id": "38:66",
+                              "name": "MORE",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#f45303"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 12,
+                                "fontWeight": 400,
+                                "lineHeight": 20,
+                                "letterSpacing": -0.23999999463558197
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 83,
+                                "height": 20
+                              }
+                            },
+                            {
+                              "id": "38:67",
+                              "name": "keyboard_arrow_down",
+                              "type": "INSTANCE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 24.000001049073262,
+                                "height": 24.00000104907332
+                              },
+                              "children": [
+                                {
+                                  "id": "I38:67;57995:3444",
+                                  "name": "icon",
+                                  "type": "VECTOR",
+                                  "colors": {
+                                    "background": "#ffffff"
+                                  },
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 7.400000619904063,
+                                    "height": 12.000000323464292
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "38:68",
+                      "name": "Filmbox1",
+                      "type": "FRAME",
+                      "colors": {},
+                      "typography": {},
+                      "spacing": {},
+                      "layout": {
+                        "width": 380,
+                        "height": 171
+                      },
+                      "children": [
+                        {
+                          "id": "38:69",
+                          "name": "#filmes",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 400,
+                            "height": 171
+                          },
+                          "children": [
+                            {
+                              "id": "38:70",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:71",
+                              "name": "image 2",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:72",
+                              "name": "image 5",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 114,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:73",
+                              "name": "image 6",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 115,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:74",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:75",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:76",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "38:77",
+                  "name": "Frame 344",
+                  "type": "FRAME",
+                  "colors": {},
+                  "typography": {},
+                  "spacing": {},
+                  "layout": {
+                    "width": 412,
+                    "height": 201
+                  },
+                  "children": [
+                    {
+                      "id": "38:78",
+                      "name": "TOP LETTER",
+                      "type": "FRAME",
+                      "colors": {
+                        "background": "#464646"
+                      },
+                      "typography": {},
+                      "spacing": {
+                        "padding": {
+                          "left": 17,
+                          "right": 5,
+                          "top": 1,
+                          "bottom": 1
+                        }
+                      },
+                      "layout": {
+                        "width": 412,
+                        "height": 18
+                      },
+                      "children": [
+                        {
+                          "id": "38:79",
+                          "name": "TOP NAIJA",
+                          "type": "TEXT",
+                          "colors": {
+                            "background": "#ffffff"
+                          },
+                          "typography": {
+                            "fontFamily": "Roboto",
+                            "fontSize": 14,
+                            "fontWeight": 700,
+                            "lineHeight": 20,
+                            "letterSpacing": -0.23999999463558197
+                          },
+                          "spacing": {},
+                          "layout": {
+                            "width": 267,
+                            "height": 20
+                          }
+                        },
+                        {
+                          "id": "38:80",
+                          "name": "Frame 350",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 99,
+                            "height": 24
+                          },
+                          "children": [
+                            {
+                              "id": "38:81",
+                              "name": "MORE",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#f45303"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 12,
+                                "fontWeight": 400,
+                                "lineHeight": 20,
+                                "letterSpacing": -0.23999999463558197
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 83,
+                                "height": 20
+                              }
+                            },
+                            {
+                              "id": "38:82",
+                              "name": "keyboard_arrow_down",
+                              "type": "INSTANCE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 24.000001049073262,
+                                "height": 24.000001049073262
+                              },
+                              "children": [
+                                {
+                                  "id": "I38:82;57995:3444",
+                                  "name": "icon",
+                                  "type": "VECTOR",
+                                  "colors": {
+                                    "background": "#ffffff"
+                                  },
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 7.400000619904063,
+                                    "height": 12.000000323464292
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "38:83",
+                      "name": "Filmbox1",
+                      "type": "FRAME",
+                      "colors": {},
+                      "typography": {},
+                      "spacing": {},
+                      "layout": {
+                        "width": 380,
+                        "height": 171
+                      },
+                      "children": [
+                        {
+                          "id": "38:84",
+                          "name": "#filmes",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 400,
+                            "height": 171
+                          },
+                          "children": [
+                            {
+                              "id": "38:85",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:86",
+                              "name": "image 2",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:87",
+                              "name": "image 5",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 114,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:88",
+                              "name": "image 6",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 115,
+                                "height": 171
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "38:89",
+                  "name": "Frame 346",
+                  "type": "FRAME",
+                  "colors": {},
+                  "typography": {},
+                  "spacing": {},
+                  "layout": {
+                    "width": 412,
+                    "height": 201
+                  },
+                  "children": [
+                    {
+                      "id": "38:90",
+                      "name": "TOP LETTER",
+                      "type": "FRAME",
+                      "colors": {
+                        "background": "#464646"
+                      },
+                      "typography": {},
+                      "spacing": {
+                        "padding": {
+                          "left": 17,
+                          "right": 5,
+                          "top": 1,
+                          "bottom": 1
+                        }
+                      },
+                      "layout": {
+                        "width": 412,
+                        "height": 18
+                      },
+                      "children": [
+                        {
+                          "id": "38:91",
+                          "name": "TRENDING SKITS",
+                          "type": "TEXT",
+                          "colors": {
+                            "background": "#ffffff"
+                          },
+                          "typography": {
+                            "fontFamily": "Roboto",
+                            "fontSize": 14,
+                            "fontWeight": 700,
+                            "lineHeight": 20,
+                            "letterSpacing": -0.23999999463558197
+                          },
+                          "spacing": {},
+                          "layout": {
+                            "width": 267,
+                            "height": 20
+                          }
+                        },
+                        {
+                          "id": "38:92",
+                          "name": "Frame 350",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 99,
+                            "height": 24
+                          },
+                          "children": [
+                            {
+                              "id": "38:93",
+                              "name": "MORE",
+                              "type": "TEXT",
+                              "colors": {
+                                "background": "#f45303"
+                              },
+                              "typography": {
+                                "fontFamily": "Roboto",
+                                "fontSize": 12,
+                                "fontWeight": 400,
+                                "lineHeight": 20,
+                                "letterSpacing": -0.23999999463558197
+                              },
+                              "spacing": {},
+                              "layout": {
+                                "width": 83,
+                                "height": 20
+                              }
+                            },
+                            {
+                              "id": "38:94",
+                              "name": "keyboard_arrow_down",
+                              "type": "INSTANCE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 24.000001049073262,
+                                "height": 24.000001049073262
+                              },
+                              "children": [
+                                {
+                                  "id": "I38:94;57995:3444",
+                                  "name": "icon",
+                                  "type": "VECTOR",
+                                  "colors": {
+                                    "background": "#ffffff"
+                                  },
+                                  "typography": {},
+                                  "spacing": {},
+                                  "layout": {
+                                    "width": 7.400000619904063,
+                                    "height": 12.000000323464292
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "38:95",
+                      "name": "Filmbox1",
+                      "type": "FRAME",
+                      "colors": {},
+                      "typography": {},
+                      "spacing": {},
+                      "layout": {
+                        "width": 380,
+                        "height": 171
+                      },
+                      "children": [
+                        {
+                          "id": "38:96",
+                          "name": "#filmes",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 400,
+                            "height": 171
+                          },
+                          "children": [
+                            {
+                              "id": "38:97",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:98",
+                              "name": "image 2",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:99",
+                              "name": "image 5",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 114,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:100",
+                              "name": "image 6",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 115,
+                                "height": 171
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "38:101",
+                  "name": "Frame 345",
+                  "type": "FRAME",
+                  "colors": {},
+                  "typography": {},
+                  "spacing": {},
+                  "layout": {
+                    "width": 412,
+                    "height": 201
+                  },
+                  "children": [
+                    {
+                      "id": "38:102",
+                      "name": "TOP LETTER",
+                      "type": "FRAME",
+                      "colors": {
+                        "background": "#464646"
+                      },
+                      "typography": {},
+                      "spacing": {
+                        "padding": {
+                          "left": 17,
+                          "right": 5,
+                          "top": 1,
+                          "bottom": 1
+                        }
+                      },
+                      "layout": {
+                        "width": 412,
+                        "height": 18
+                      },
+                      "children": [
+                        {
+                          "id": "38:103",
+                          "name": "TOP SPRED ORIGINALS",
+                          "type": "TEXT",
+                          "colors": {
+                            "background": "#ffffff"
+                          },
+                          "typography": {
+                            "fontFamily": "Roboto",
+                            "fontSize": 14,
+                            "fontWeight": 700,
+                            "lineHeight": 20,
+                            "letterSpacing": -0.23999999463558197
+                          },
+                          "spacing": {},
+                          "layout": {
+                            "width": 146,
+                            "height": 20
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "38:104",
+                      "name": "Filmbox1",
+                      "type": "FRAME",
+                      "colors": {},
+                      "typography": {},
+                      "spacing": {},
+                      "layout": {
+                        "width": 380,
+                        "height": 171
+                      },
+                      "children": [
+                        {
+                          "id": "38:105",
+                          "name": "#filmes",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 400,
+                            "height": 171
+                          },
+                          "children": [
+                            {
+                              "id": "38:106",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:107",
+                              "name": "image 2",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:108",
+                              "name": "image 5",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 114,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:109",
+                              "name": "image 6",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 115,
+                                "height": 171
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "38:110",
+                  "name": "Frame 347",
+                  "type": "FRAME",
+                  "colors": {},
+                  "typography": {},
+                  "spacing": {},
+                  "layout": {
+                    "width": 412,
+                    "height": 201
+                  },
+                  "children": [
+                    {
+                      "id": "38:111",
+                      "name": "TOP LETTER",
+                      "type": "FRAME",
+                      "colors": {
+                        "background": "#464646"
+                      },
+                      "typography": {},
+                      "spacing": {
+                        "padding": {
+                          "left": 17,
+                          "right": 5,
+                          "top": 1,
+                          "bottom": 1
+                        }
+                      },
+                      "layout": {
+                        "width": 412,
+                        "height": 18
+                      },
+                      "children": [
+                        {
+                          "id": "38:112",
+                          "name": "RECOMMENDED FOR YOU",
+                          "type": "TEXT",
+                          "colors": {
+                            "background": "#ffffff"
+                          },
+                          "typography": {
+                            "fontFamily": "Roboto",
+                            "fontSize": 14,
+                            "fontWeight": 700,
+                            "lineHeight": 20,
+                            "letterSpacing": -0.23999999463558197
+                          },
+                          "spacing": {},
+                          "layout": {
+                            "width": 146,
+                            "height": 20
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "id": "38:113",
+                      "name": "Filmbox1",
+                      "type": "FRAME",
+                      "colors": {},
+                      "typography": {},
+                      "spacing": {},
+                      "layout": {
+                        "width": 380,
+                        "height": 171
+                      },
+                      "children": [
+                        {
+                          "id": "38:114",
+                          "name": "#filmes",
+                          "type": "FRAME",
+                          "colors": {},
+                          "typography": {},
+                          "spacing": {},
+                          "layout": {
+                            "width": 400,
+                            "height": 171
+                          },
+                          "children": [
+                            {
+                              "id": "38:115",
+                              "name": "bright",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:116",
+                              "name": "image 2",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 116,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:117",
+                              "name": "image 5",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 114,
+                                "height": 171
+                              }
+                            },
+                            {
+                              "id": "38:118",
+                              "name": "image 6",
+                              "type": "RECTANGLE",
+                              "colors": {},
+                              "typography": {},
+                              "spacing": {},
+                              "layout": {
+                                "width": 115,
+                                "height": 171
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "38:119",
+                  "name": "Recommended for You",
+                  "type": "FRAME",
+                  "colors": {
+                    "background": "#464646"
+                  },
+                  "typography": {},
+                  "spacing": {},
+                  "layout": {
+                    "width": 412,
+                    "height": 201
+                  },
+                  "children": [
+                    {
+                      "id": "38:120",
+                      "name": "Text",
+                      "type": "TEXT",
+                      "colors": {
+                        "background": "#ffffff"
+                      },
+                      "typography": {
+                        "fontFamily": "Inter",
+                        "fontSize": 16,
+                        "fontWeight": 700,
+                        "lineHeight": 19.363636016845703,
+                        "letterSpacing": 0
+                      },
+                      "spacing": {},
+                      "layout": {
+                        "width": 177,
+                        "height": 19
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "38:168",
+          "name": "header",
+          "type": "COMPONENT",
+          "colors": {
+            "background": "#464646"
+          },
+          "typography": {},
+          "spacing": {},
+          "layout": {
+            "width": 412,
+            "height": 20
+          },
+          "children": [
+            {
+              "id": "38:169",
+              "name": "ORIGINAL",
+              "type": "TEXT",
+              "colors": {
+                "background": "#f45303"
+              },
+              "typography": {
+                "fontFamily": "Roboto",
+                "fontSize": 14,
+                "fontWeight": 600,
+                "lineHeight": 20,
+                "letterSpacing": -0.23999999463558197
+              },
+              "spacing": {},
+              "layout": {
+                "width": 63,
+                "height": 20
+              }
+            },
+            {
+              "id": "38:170",
+              "name": "MOVIES",
+              "type": "TEXT",
+              "colors": {
+                "background": "#e0e0e0"
+              },
+              "typography": {
+                "fontFamily": "Roboto",
+                "fontSize": 14,
+                "fontWeight": 600,
+                "lineHeight": 20,
+                "letterSpacing": -0.23999999463558197
+              },
+              "spacing": {},
+              "layout": {
+                "width": 58,
+                "height": 20
+              }
+            },
+            {
+              "id": "38:171",
+              "name": "SERIES",
+              "type": "TEXT",
+              "colors": {
+                "background": "#e0e0e0"
+              },
+              "typography": {
+                "fontFamily": "Roboto",
+                "fontSize": 14,
+                "fontWeight": 600,
+                "lineHeight": 20,
+                "letterSpacing": -0.23999999463558197
+              },
+              "spacing": {},
+              "layout": {
+                "width": 52,
+                "height": 20
+              }
+            },
+            {
+              "id": "38:172",
+              "name": "CATEGORIES",
+              "type": "TEXT",
+              "colors": {
+                "background": "#e0e0e0"
+              },
+              "typography": {
+                "fontFamily": "Roboto",
+                "fontSize": 14,
+                "fontWeight": 600,
+                "lineHeight": 20,
+                "letterSpacing": -0.23999999463558197
+              },
+              "spacing": {},
+              "layout": {
+                "width": 84,
+                "height": 20
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reactNativePaperMapping": {
+    "colors": {
+      "primary": "#6200ee",
+      "secondary": "#03dac6",
+      "background": "#343333",
+      "surface": "#ffffff",
+      "error": "#b00020",
+      "text": {
+        "primary": "#000000",
+        "secondary": "#666666",
+        "disabled": "#999999"
+      }
+    },
+    "typography": {
+      "fontFamily": "System",
+      "fontSize": 16,
+      "fontWeight": "400",
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "spacing": {
+      "small": 8,
+      "medium": 16,
+      "large": 24,
+      "extraLarge": 32
+    },
+    "components": {}
+  }
+}

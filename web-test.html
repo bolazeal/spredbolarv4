@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel Test</title>
+</head>
+<body>
+    <h1>Testing Admin Panel Access</h1>
+    <p>If you can see this page, the web server is running.</p>
+    <p><a href="http://localhost:3001">Click here to access the Admin Panel</a></p>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spred App - Web Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .status {
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            background-color: #2a2a2a;
+        }
+        .success {
+            border-left: 4px solid #4CAF50;
+        }
+        .info {
+            border-left: 4px solid #2196F3;
+        }
+        .warning {
+            border-left: 4px solid #FF9800;
+        }
+        .button {
+            background-color: #FF6B35;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+        .button:hover {
+            background-color: #e55a2b;
+        }
+        .metro-info {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Spred App - Development Status</h1>
+        
+        <div class="status success">
+            <h3>✅ Metro Bundler Running</h3>
+            <p>The React Native Metro bundler is successfully running on port 8081</p>
+        </div>
+        
+        <div class="status info">
+            <h3>📱 App Status</h3>
+            <p>The Spred mobile app is ready with all features implemented:</p>
+            <ul style="text-align: left; display: inline-block;">
+                <li>Enhanced Shorts Screen with video player</li>
+                <li>Comprehensive Upload Screen</li>
+                <li>Type-Safe Architecture</li>
+                <li>Theme Integration</li>
+                <li>Error Handling & Performance Optimizations</li>
+            </ul>
+        </div>
+        
+        <div class="status warning">
+            <h3>⚠️ Build Issue</h3>
+            <p>Android build is blocked by network connectivity issues with Gradle downloads. The app code is complete and ready.</p>
+        </div>
+        
+        <div class="metro-info">
+            <h4>Metro Bundler Commands:</h4>
+            <p>r - reload the app</p>
+            <p>d - open developer menu</p>
+            <p>i - run on iOS</p>
+            <p>a - run on Android</p>
+        </div>
+        
+        <a href="http://localhost:8081" class="button" target="_blank">Open Metro Bundler</a>
+        <a href="http://localhost:8081/debugger-ui" class="button" target="_blank">Open Debugger</a>
+        
+        <div style="margin-top: 40px; padding: 20px; background-color: #2a2a2a; border-radius: 10px;">
+            <h3>🎯 Next Steps</h3>
+            <p>To launch the app on a device:</p>
+            <ol style="text-align: left; display: inline-block;">
+                <li>Resolve network connectivity for Gradle</li>
+                <li>Connect Android device or start emulator</li>
+                <li>Run: <code>npm run android</code></li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

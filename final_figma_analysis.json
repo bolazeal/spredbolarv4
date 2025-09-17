@@ -1,0 +1,779 @@
+{
+  "file": {
+    "id": "Ffh08ESQ6fpuBpEOACJpFa",
+    "name": "Spred",
+    "description": "Streaming application home page design"
+  },
+  "targetNode": {
+    "id": "38:18",
+    "name": "Home Page",
+    "type": "FRAME",
+    "dimensions": {
+      "width": 412,
+      "height": 909
+    }
+  },
+  "designTokens": {
+    "colors": {
+      "primary": "#ffffff",
+      "secondary": "#03dac6",
+      "background": "#343333",
+      "surface": "#2a2a2a",
+      "error": "#b00020",
+      "text": {
+        "primary": "#ffffff",
+        "secondary": "#cccccc",
+        "disabled": "#999999"
+      },
+      "accent": "#ffffff",
+      "card": "#2a2a2a",
+      "border": "#444444",
+      "success": "#4caf50",
+      "warning": "#ff9800",
+      "info": "#2196f3"
+    },
+    "typography": {
+      "fontFamily": "Roboto",
+      "fontSize": 16,
+      "fontWeight": 400,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "variants": {
+        "h1": {
+          "fontSize": 32,
+          "fontWeight": "300",
+          "lineHeight": 40
+        },
+        "h2": {
+          "fontSize": 28,
+          "fontWeight": "300",
+          "lineHeight": 36
+        },
+        "h3": {
+          "fontSize": 24,
+          "fontWeight": "400",
+          "lineHeight": 32
+        },
+        "h4": {
+          "fontSize": 20,
+          "fontWeight": "500",
+          "lineHeight": 28
+        },
+        "h5": {
+          "fontSize": 16,
+          "fontWeight": "500",
+          "lineHeight": 24
+        },
+        "h6": {
+          "fontSize": 14,
+          "fontWeight": "500",
+          "lineHeight": 20
+        },
+        "body1": {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 24
+        },
+        "body2": {
+          "fontSize": 14,
+          "fontWeight": "400",
+          "lineHeight": 20
+        },
+        "subtitle1": {
+          "fontSize": 16,
+          "fontWeight": "400",
+          "lineHeight": 24
+        },
+        "subtitle2": {
+          "fontSize": 14,
+          "fontWeight": "500",
+          "lineHeight": 20
+        },
+        "button": {
+          "fontSize": 14,
+          "fontWeight": "500",
+          "letterSpacing": 1.25
+        },
+        "caption": {
+          "fontSize": 12,
+          "fontWeight": "400",
+          "lineHeight": 16
+        },
+        "overline": {
+          "fontSize": 10,
+          "fontWeight": "400",
+          "letterSpacing": 1.5
+        }
+      }
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "xxl": 48
+    },
+    "borderRadius": {
+      "small": 4,
+      "medium": 8,
+      "large": 12,
+      "xl": 16
+    },
+    "elevation": {
+      "none": 0,
+      "small": 2,
+      "medium": 4,
+      "large": 8
+    }
+  },
+  "reactNativePaperMapping": {
+    "colors": {
+      "primary": "#ffffff",
+      "secondary": "#03dac6",
+      "background": "#343333",
+      "surface": "#2a2a2a",
+      "error": "#b00020",
+      "onPrimary": "#ffffff",
+      "onSecondary": "#ffffff",
+      "onBackground": "#ffffff",
+      "onSurface": "#ffffff",
+      "accent": "#ffffff",
+      "placeholder": "#999999",
+      "backdrop": "#000000"
+    },
+    "typography": {
+      "fontFamily": "Roboto",
+      "fontSize": 16,
+      "fontWeight": "400",
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "spacing": {
+      "small": 8,
+      "medium": 16,
+      "large": 24,
+      "extraLarge": 32
+    },
+    "components": {
+      "Appbar": {
+        "backgroundColor": "#343333",
+        "elevation": 4
+      },
+      "Card": {
+        "backgroundColor": "#2a2a2a",
+        "borderRadius": 8,
+        "elevation": 2
+      },
+      "Button": {
+        "backgroundColor": "#ffffff",
+        "borderRadius": 4,
+        "fontSize": 14,
+        "color": "#ffffff"
+      },
+      "Text": {
+        "color": "#ffffff",
+        "fontFamily": "Roboto"
+      },
+      "TextInput": {
+        "backgroundColor": "#2a2a2a",
+        "borderColor": "#444444",
+        "textColor": "#ffffff",
+        "placeholderColor": "#999999"
+      },
+      "Chip": {
+        "backgroundColor": "#444444",
+        "textColor": "#ffffff"
+      }
+    }
+  },
+  "componentStructure": {
+    "id": "38:18",
+    "name": "Home Page",
+    "type": "FRAME",
+    "depth": 0,
+    "colors": [
+      "#343333"
+    ],
+    "typography": null,
+    "dimensions": {
+      "width": 412,
+      "height": 909
+    },
+    "children": [
+      {
+        "id": "38:19",
+        "name": "Frame 348",
+        "type": "FRAME",
+        "depth": 1,
+        "colors": [],
+        "typography": null,
+        "dimensions": {
+          "width": 412,
+          "height": 788
+        },
+        "children": [
+          {
+            "id": "38:20",
+            "name": "Frame 347",
+            "type": "FRAME",
+            "depth": 2,
+            "colors": [],
+            "typography": null,
+            "dimensions": {
+              "width": 412,
+              "height": 787
+            },
+            "children": [
+              {
+                "id": "38:21",
+                "name": "film box",
+                "type": "FRAME",
+                "depth": 3,
+                "colors": [],
+                "typography": null,
+                "dimensions": {
+                  "width": 380,
+                  "height": 210
+                },
+                "children": [
+                  {
+                    "id": "38:22",
+                    "name": "#filmes",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 379,
+                      "height": 210
+                    },
+                    "children": [],
+                    "interactions": [
+                      {
+                        "trigger": {
+                          "type": "ON_CLICK"
+                        },
+                        "actions": [
+                          {
+                            "type": "NODE",
+                            "destinationId": null,
+                            "navigation": "NAVIGATE",
+                            "transition": null
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "interactions": []
+              },
+              {
+                "id": "38:62",
+                "name": "Frame 343",
+                "type": "FRAME",
+                "depth": 3,
+                "colors": [],
+                "typography": null,
+                "dimensions": {
+                  "width": 412,
+                  "height": 199
+                },
+                "children": [
+                  {
+                    "id": "38:63",
+                    "name": "TOP LETTER",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [
+                      "#464646"
+                    ],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 412,
+                      "height": 18
+                    },
+                    "children": [],
+                    "interactions": []
+                  },
+                  {
+                    "id": "38:68",
+                    "name": "Filmbox1",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 380,
+                      "height": 171
+                    },
+                    "children": [],
+                    "interactions": []
+                  }
+                ],
+                "interactions": []
+              },
+              {
+                "id": "38:77",
+                "name": "Frame 344",
+                "type": "FRAME",
+                "depth": 3,
+                "colors": [],
+                "typography": null,
+                "dimensions": {
+                  "width": 412,
+                  "height": 201
+                },
+                "children": [
+                  {
+                    "id": "38:78",
+                    "name": "TOP LETTER",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [
+                      "#464646"
+                    ],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 412,
+                      "height": 18
+                    },
+                    "children": [],
+                    "interactions": []
+                  },
+                  {
+                    "id": "38:83",
+                    "name": "Filmbox1",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 380,
+                      "height": 171
+                    },
+                    "children": [],
+                    "interactions": []
+                  }
+                ],
+                "interactions": []
+              },
+              {
+                "id": "38:89",
+                "name": "Frame 346",
+                "type": "FRAME",
+                "depth": 3,
+                "colors": [],
+                "typography": null,
+                "dimensions": {
+                  "width": 412,
+                  "height": 201
+                },
+                "children": [
+                  {
+                    "id": "38:90",
+                    "name": "TOP LETTER",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [
+                      "#464646"
+                    ],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 412,
+                      "height": 18
+                    },
+                    "children": [],
+                    "interactions": []
+                  },
+                  {
+                    "id": "38:95",
+                    "name": "Filmbox1",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 380,
+                      "height": 171
+                    },
+                    "children": [],
+                    "interactions": []
+                  }
+                ],
+                "interactions": []
+              },
+              {
+                "id": "38:101",
+                "name": "Frame 345",
+                "type": "FRAME",
+                "depth": 3,
+                "colors": [],
+                "typography": null,
+                "dimensions": {
+                  "width": 412,
+                  "height": 201
+                },
+                "children": [
+                  {
+                    "id": "38:102",
+                    "name": "TOP LETTER",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [
+                      "#464646"
+                    ],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 412,
+                      "height": 18
+                    },
+                    "children": [],
+                    "interactions": []
+                  },
+                  {
+                    "id": "38:104",
+                    "name": "Filmbox1",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 380,
+                      "height": 171
+                    },
+                    "children": [],
+                    "interactions": []
+                  }
+                ],
+                "interactions": []
+              },
+              {
+                "id": "38:110",
+                "name": "Frame 347",
+                "type": "FRAME",
+                "depth": 3,
+                "colors": [],
+                "typography": null,
+                "dimensions": {
+                  "width": 412,
+                  "height": 201
+                },
+                "children": [
+                  {
+                    "id": "38:111",
+                    "name": "TOP LETTER",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [
+                      "#464646"
+                    ],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 412,
+                      "height": 18
+                    },
+                    "children": [],
+                    "interactions": []
+                  },
+                  {
+                    "id": "38:113",
+                    "name": "Filmbox1",
+                    "type": "FRAME",
+                    "depth": 4,
+                    "colors": [],
+                    "typography": null,
+                    "dimensions": {
+                      "width": 380,
+                      "height": 171
+                    },
+                    "children": [],
+                    "interactions": []
+                  }
+                ],
+                "interactions": []
+              },
+              {
+                "id": "38:119",
+                "name": "Recommended for You",
+                "type": "FRAME",
+                "depth": 3,
+                "colors": [
+                  "#464646"
+                ],
+                "typography": null,
+                "dimensions": {
+                  "width": 412,
+                  "height": 201
+                },
+                "children": [
+                  {
+                    "id": "38:120",
+                    "name": "Text",
+                    "type": "TEXT",
+                    "depth": 4,
+                    "colors": [
+                      "#ffffff"
+                    ],
+                    "typography": {
+                      "fontFamily": "Inter",
+                      "fontWeight": 700,
+                      "fontSize": 16,
+                      "lineHeight": 19.363636016845703,
+                      "textAlign": "LEFT",
+                      "color": "#ffffff"
+                    },
+                    "dimensions": {
+                      "width": 177,
+                      "height": 19
+                    },
+                    "children": [],
+                    "interactions": []
+                  }
+                ],
+                "interactions": []
+              }
+            ],
+            "interactions": []
+          }
+        ],
+        "interactions": []
+      },
+      {
+        "id": "38:168",
+        "name": "header",
+        "type": "COMPONENT",
+        "depth": 1,
+        "colors": [
+          "#464646"
+        ],
+        "typography": null,
+        "dimensions": {
+          "width": 412,
+          "height": 20
+        },
+        "children": [
+          {
+            "id": "38:169",
+            "name": "ORIGINAL",
+            "type": "TEXT",
+            "depth": 2,
+            "colors": [
+              "#f45303"
+            ],
+            "typography": {
+              "fontFamily": "Roboto",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": 20,
+              "textAlign": "CENTER",
+              "color": "#f45303"
+            },
+            "dimensions": {
+              "width": 63,
+              "height": 20
+            },
+            "children": [],
+            "interactions": [
+              {
+                "trigger": {
+                  "type": "ON_CLICK"
+                },
+                "actions": [
+                  {
+                    "type": "NODE",
+                    "destinationId": null,
+                    "navigation": "NAVIGATE",
+                    "transition": {
+                      "type": "SMART_ANIMATE",
+                      "easing": {
+                        "type": "EASE_OUT"
+                      },
+                      "duration": 0.5
+                    },
+                    "resetScrollPosition": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "38:170",
+            "name": "MOVIES",
+            "type": "TEXT",
+            "depth": 2,
+            "colors": [
+              "#e0e0e0"
+            ],
+            "typography": {
+              "fontFamily": "Roboto",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": 20,
+              "textAlign": "CENTER",
+              "color": "#e0e0e0"
+            },
+            "dimensions": {
+              "width": 58,
+              "height": 20
+            },
+            "children": [],
+            "interactions": [
+              {
+                "trigger": {
+                  "type": "ON_CLICK"
+                },
+                "actions": [
+                  {
+                    "type": "NODE",
+                    "destinationId": null,
+                    "navigation": "NAVIGATE",
+                    "transition": {
+                      "type": "SMART_ANIMATE",
+                      "easing": {
+                        "type": "EASE_OUT"
+                      },
+                      "duration": 0.30000001192092896
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "38:171",
+            "name": "SERIES",
+            "type": "TEXT",
+            "depth": 2,
+            "colors": [
+              "#e0e0e0"
+            ],
+            "typography": {
+              "fontFamily": "Roboto",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": 20,
+              "textAlign": "CENTER",
+              "color": "#e0e0e0"
+            },
+            "dimensions": {
+              "width": 52,
+              "height": 20
+            },
+            "children": [],
+            "interactions": [
+              {
+                "trigger": {
+                  "type": "ON_CLICK"
+                },
+                "actions": [
+                  {
+                    "type": "NODE",
+                    "destinationId": null,
+                    "navigation": "NAVIGATE",
+                    "transition": {
+                      "type": "SMART_ANIMATE",
+                      "easing": {
+                        "type": "EASE_OUT"
+                      },
+                      "duration": 0.30000001192092896
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "38:172",
+            "name": "CATEGORIES",
+            "type": "TEXT",
+            "depth": 2,
+            "colors": [
+              "#e0e0e0"
+            ],
+            "typography": {
+              "fontFamily": "Roboto",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeight": 20,
+              "textAlign": "CENTER",
+              "color": "#e0e0e0"
+            },
+            "dimensions": {
+              "width": 84,
+              "height": 20
+            },
+            "children": [],
+            "interactions": [
+              {
+                "trigger": {
+                  "type": "ON_CLICK"
+                },
+                "actions": [
+                  {
+                    "type": "NODE",
+                    "destinationId": null,
+                    "navigation": "NAVIGATE",
+                    "transition": {
+                      "type": "SMART_ANIMATE",
+                      "easing": {
+                        "type": "EASE_OUT"
+                      },
+                      "duration": 0.30000001192092896
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "interactions": []
+      }
+    ],
+    "interactions": [
+      {
+        "trigger": {
+          "type": "ON_CLICK"
+        },
+        "actions": [
+          null
+        ]
+      }
+    ]
+  },
+  "keyInsights": {
+    "colorScheme": "Dark theme with #ffffff as primary accent",
+    "typography": "Roboto font family with clear hierarchy",
+    "layout": "Card-based content arrangement",
+    "interactions": "1 interactive elements found",
+    "mobileOptimization": "Dimensions suggest mobile-first design (412x909)"
+  },
+  "implementationRecommendations": {
+    "keyComponents": [
+      "Streaming content cards",
+      "Navigation header",
+      "Watch buttons",
+      "Category sections",
+      "Scrollable content areas"
+    ],
+    "designPatterns": [
+      "Dark theme throughout",
+      "Card-based layout",
+      "Horizontal scrolling content",
+      "Clear typography hierarchy",
+      "Consistent spacing"
+    ],
+    "accessibility": [
+      "High contrast between elements",
+      "Clear typography sizes",
+      "Consistent touch targets",
+      "Descriptive component names"
+    ],
+    "performance": [
+      "Use FlatList for scrolling content",
+      "Implement image caching",
+      "Use React.memo for card components",
+      "Optimize layout with efficient components"
+    ]
+  }
+}

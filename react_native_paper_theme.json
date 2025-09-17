@@ -1,0 +1,60 @@
+{
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#03dac6",
+    "background": "#343333",
+    "surface": "#2a2a2a",
+    "error": "#b00020",
+    "onPrimary": "#ffffff",
+    "onSecondary": "#ffffff",
+    "onBackground": "#ffffff",
+    "onSurface": "#ffffff",
+    "accent": "#ffffff",
+    "placeholder": "#999999",
+    "backdrop": "#000000"
+  },
+  "typography": {
+    "fontFamily": "Roboto",
+    "fontSize": 16,
+    "fontWeight": "400",
+    "lineHeight": 24,
+    "letterSpacing": 0
+  },
+  "spacing": {
+    "small": 8,
+    "medium": 16,
+    "large": 24,
+    "extraLarge": 32
+  },
+  "components": {
+    "Appbar": {
+      "backgroundColor": "#343333",
+      "elevation": 4
+    },
+    "Card": {
+      "backgroundColor": "#2a2a2a",
+      "borderRadius": 8,
+      "elevation": 2
+    },
+    "Button": {
+      "backgroundColor": "#ffffff",
+      "borderRadius": 4,
+      "fontSize": 14,
+      "color": "#ffffff"
+    },
+    "Text": {
+      "color": "#ffffff",
+      "fontFamily": "Roboto"
+    },
+    "TextInput": {
+      "backgroundColor": "#2a2a2a",
+      "borderColor": "#444444",
+      "textColor": "#ffffff",
+      "placeholderColor": "#999999"
+    },
+    "Chip": {
+      "backgroundColor": "#444444",
+      "textColor": "#ffffff"
+    }
+  }
+}

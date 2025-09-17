@@ -1,0 +1,393 @@
+{
+  "name": "SPRED Application",
+  "type": "root",
+  "color": "#1a1a1a",
+  "children": [
+    {
+      "name": "Application Entry",
+      "type": "entry",
+      "color": "#3498db",
+      "children": [
+        {
+          "name": "Startup.tsx",
+          "type": "screen",
+          "file": "src/screens/Startup/Startup.tsx"
+        },
+        {
+          "name": "Splash.tsx",
+          "type": "screen",
+          "file": "src/screens/Splash/Splash.tsx"
+        },
+        {
+          "name": "Loader.tsx",
+          "type": "screen",
+          "file": "src/screens/Loader/Loader.tsx"
+        },
+        {
+          "name": "LandingScreen.tsx",
+          "type": "screen",
+          "file": "src/screens/LandingScreen.tsx"
+        },
+        {
+          "name": "Onboarding.tsx",
+          "type": "screen",
+          "file": "src/screens/Onboarding/Onboarding.tsx"
+        }
+      ]
+    },
+    {
+      "name": "Authentication Flow",
+      "type": "auth",
+      "color": "#9b59b6",
+      "children": [
+        {
+          "name": "LoginScreen.tsx",
+          "type": "screen",
+          "file": "src/screens/Auth/LoginScreen.tsx"
+        },
+        {
+          "name": "SignIn.tsx",
+          "type": "screen",
+          "file": "src/screens/SignIn/SignIn.tsx"
+        },
+        {
+          "name": "Register.tsx",
+          "type": "screen",
+          "file": "src/screens/Register/Register.tsx"
+        },
+        {
+          "name": "ForgotPassword.tsx",
+          "type": "screen",
+          "file": "src/screens/ForgotPassword/ForgotPassword.tsx"
+        },
+        {
+          "name": "PhoneVerification.tsx",
+          "type": "screen",
+          "file": "src/screens/PhoneVerification/PhoneVerification.tsx"
+        },
+        {
+          "name": "AuthChecker.tsx",
+          "type": "screen",
+          "file": "src/screens/Auth/AuthChecker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "Bottom Tab Navigation",
+      "type": "navigation",
+      "color": "#e74c3c",
+      "children": [
+        {
+          "name": "Home Stack",
+          "type": "stack",
+          "color": "#2ecc71",
+          "children": [
+            {
+              "name": "Homepage.tsx",
+              "type": "screen",
+              "file": "src/screens/Homepage/Homepage.tsx",
+              "isRoot": true
+            },
+            {
+              "name": "Content Screens",
+              "type": "category",
+              "children": [
+                {
+                  "name": "MovieDetails.tsx",
+                  "type": "screen",
+                  "file": "src/screens/MovieDetails/MovieDetails.tsx"
+                },
+                {
+                  "name": "PlayVideos.tsx",
+                  "type": "screen",
+                  "file": "src/components/PlayVideos.tsx"
+                },
+                {
+                  "name": "EnhancedMovieDetails.tsx",
+                  "type": "screen",
+                  "file": "src/screens/EnhancedMovieDetails/EnhancedMovieDetailsScreen.tsx"
+                }
+              ]
+            },
+            {
+              "name": "Discovery Screens",
+              "type": "category",
+              "children": [
+                {
+                  "name": "Search.tsx",
+                  "type": "screen",
+                  "file": "src/screens/Search/Search.tsx"
+                },
+                {
+                  "name": "CategoryScreen.tsx",
+                  "type": "screen",
+                  "file": "src/screens/Category/CategoryScreen.tsx"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Shorts Stack",
+          "type": "stack",
+          "color": "#f39c12",
+          "children": [
+            {
+              "name": "Shorts.tsx",
+              "type": "screen",
+              "file": "src/screens/Shorts/Shorts.tsx",
+              "isRoot": true
+            },
+            {
+              "name": "ShortsPlayer.tsx",
+              "type": "screen",
+              "file": "src/screens/ShortsPlayer/ShortsPlayer.tsx"
+            }
+          ]
+        },
+        {
+          "name": "Upload Stack",
+          "type": "stack",
+          "color": "#e67e22",
+          "children": [
+            {
+              "name": "Upload.tsx",
+              "type": "screen",
+              "file": "src/screens/Upload/Upload.tsx",
+              "isRoot": true
+            },
+            {
+              "name": "QualitySelector.tsx",
+              "type": "screen",
+              "file": "src/screens/QualitySelector/QualitySelector.tsx"
+            },
+            {
+              "name": "MediaPicker.tsx",
+              "type": "component",
+              "file": "src/components/MediaPicker/MediaPicker.tsx"
+            }
+          ]
+        },
+        {
+          "name": "Library Stack",
+          "type": "stack",
+          "color": "#34495e",
+          "children": [
+            {
+              "name": "Library.tsx",
+              "type": "screen",
+              "file": "src/screens/Library/Library.tsx",
+              "isRoot": true
+            },
+            {
+              "name": "WatchHistory.tsx",
+              "type": "screen",
+              "file": "src/screens/WatchHistory/WatchHistory.tsx"
+            },
+            {
+              "name": "Favorites.tsx",
+              "type": "screen",
+              "file": "src/screens/Favorites/Favorites.tsx"
+            }
+          ]
+        },
+        {
+          "name": "Profile Stack",
+          "type": "stack",
+          "color": "#16a085",
+          "children": [
+            {
+              "name": "Account.tsx",
+              "type": "screen",
+              "file": "src/screens/Account/Account.tsx",
+              "isRoot": true
+            },
+            {
+              "name": "Financial",
+              "type": "category",
+              "children": [
+                {
+                  "name": "Wallet.tsx",
+                  "type": "screen",
+                  "file": "src/screens/Wallet/Wallet.tsx"
+                },
+                {
+                  "name": "SpredWallet.tsx",
+                  "type": "screen",
+                  "file": "src/screens/SpredWallet/SpredWallet.tsx"
+                },
+                {
+                  "name": "Deposit.tsx",
+                  "type": "screen",
+                  "file": "src/screens/Deposit/Deposit.tsx"
+                }
+              ]
+            },
+            {
+              "name": "Settings",
+              "type": "category",
+              "children": [
+                {
+                  "name": "Settings.tsx",
+                  "type": "screen",
+                  "file": "src/screens/Settings/Settings.tsx"
+                },
+                {
+                  "name": "About.tsx",
+                  "type": "screen",
+                  "file": "src/screens/About/About.tsx"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UI Components",
+      "type": "components",
+      "color": "#8e44ad",
+      "children": [
+        {
+          "name": "Layout",
+          "type": "category",
+          "children": [
+            {
+              "name": "Logo.tsx",
+              "type": "component",
+              "file": "src/components/Logo/Logo.tsx",
+              "color": "#FF8C00",
+              "updated": true
+            },
+            {
+              "name": "Header.tsx",
+              "type": "component",
+              "file": "src/components/Header/Header.tsx"
+            },
+            {
+              "name": "AppBar.tsx",
+              "type": "component",
+              "file": "src/AppBar/AppBar.tsx"
+            }
+          ]
+        },
+        {
+          "name": "Media Players",
+          "type": "category",
+          "children": [
+            {
+              "name": "VideoPlayer.tsx",
+              "type": "component",
+              "file": "src/components/VideoPlayer.tsx"
+            },
+            {
+              "name": "EnhancedVideoPlayer.tsx",
+              "type": "component",
+              "file": "src/components/EnhancedVideoPlayer/EnhancedVideoPlayer.tsx"
+            },
+            {
+              "name": "ModernVideoPlayer.tsx",
+              "type": "component",
+              "file": "src/components/ModernVideoPlayer/ModernVideoPlayer.tsx"
+            }
+          ]
+        },
+        {
+          "name": "Content Display",
+          "type": "category",
+          "children": [
+            {
+              "name": "HeroCarousel.tsx",
+              "type": "component",
+              "file": "src/components/HeroCarousel/HeroCarousel.tsx"
+            },
+            {
+              "name": "ContentRow.tsx",
+              "type": "component",
+              "file": "src/components/ContentRow/ContentRow.tsx"
+            },
+            {
+              "name": "FeaturedContentCard.tsx",
+              "type": "component",
+              "file": "src/components/FeaturedContentCard/FeaturedContentCard.tsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Services",
+      "type": "services",
+      "color": "#95a5a6",
+      "children": [
+        {
+          "name": "AuthService.ts",
+          "type": "service",
+          "file": "src/services/AuthService.ts"
+        },
+        {
+          "name": "WalletService.ts",
+          "type": "service",
+          "file": "src/services/WalletService.ts"
+        },
+        {
+          "name": "CacheService.ts",
+          "type": "service",
+          "file": "src/services/CacheService.ts"
+        },
+        {
+          "name": "SecurityService.ts",
+          "type": "service",
+          "file": "src/services/SecurityService.ts"
+        }
+      ]
+    },
+    {
+      "name": "Theme & Styling",
+      "type": "theme",
+      "color": "#d35400",
+      "children": [
+        {
+          "name": "Design System",
+          "type": "category",
+          "children": [
+            {
+              "name": "DesignTokens.ts",
+              "type": "theme",
+              "file": "src/theme/design-system/tokens/DesignTokens.ts"
+            },
+            {
+              "name": "DesignSystem.tsx",
+              "type": "theme",
+              "file": "src/theme/design-system/DesignSystem.tsx"
+            }
+          ]
+        },
+        {
+          "name": "Themes",
+          "type": "category",
+          "children": [
+            {
+              "name": "PaperTheme.ts",
+              "type": "theme",
+              "file": "src/theme/PaperTheme.ts"
+            },
+            {
+              "name": "Variables.ts",
+              "type": "theme",
+              "file": "src/theme/Variables.ts"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "totalScreens": 60,
+    "totalComponents": 45,
+    "totalServices": 8,
+    "lastUpdated": "2025-09-15",
+    "version": "4.0",
+    "platform": "React Native"
+  }
+}

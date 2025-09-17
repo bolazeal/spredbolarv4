@@ -1,0 +1,114 @@
+{
+  "colors": {
+    "primary": "#ffffff",
+    "secondary": "#03dac6",
+    "background": "#343333",
+    "surface": "#2a2a2a",
+    "error": "#b00020",
+    "text": {
+      "primary": "#ffffff",
+      "secondary": "#cccccc",
+      "disabled": "#999999"
+    },
+    "accent": "#ffffff",
+    "card": "#2a2a2a",
+    "border": "#444444",
+    "success": "#4caf50",
+    "warning": "#ff9800",
+    "info": "#2196f3"
+  },
+  "typography": {
+    "fontFamily": "Roboto",
+    "fontSize": 16,
+    "fontWeight": 400,
+    "lineHeight": 24,
+    "letterSpacing": 0,
+    "variants": {
+      "h1": {
+        "fontSize": 32,
+        "fontWeight": "300",
+        "lineHeight": 40
+      },
+      "h2": {
+        "fontSize": 28,
+        "fontWeight": "300",
+        "lineHeight": 36
+      },
+      "h3": {
+        "fontSize": 24,
+        "fontWeight": "400",
+        "lineHeight": 32
+      },
+      "h4": {
+        "fontSize": 20,
+        "fontWeight": "500",
+        "lineHeight": 28
+      },
+      "h5": {
+        "fontSize": 16,
+        "fontWeight": "500",
+        "lineHeight": 24
+      },
+      "h6": {
+        "fontSize": 14,
+        "fontWeight": "500",
+        "lineHeight": 20
+      },
+      "body1": {
+        "fontSize": 16,
+        "fontWeight": "400",
+        "lineHeight": 24
+      },
+      "body2": {
+        "fontSize": 14,
+        "fontWeight": "400",
+        "lineHeight": 20
+      },
+      "subtitle1": {
+        "fontSize": 16,
+        "fontWeight": "400",
+        "lineHeight": 24
+      },
+      "subtitle2": {
+        "fontSize": 14,
+        "fontWeight": "500",
+        "lineHeight": 20
+      },
+      "button": {
+        "fontSize": 14,
+        "fontWeight": "500",
+        "letterSpacing": 1.25
+      },
+      "caption": {
+        "fontSize": 12,
+        "fontWeight": "400",
+        "lineHeight": 16
+      },
+      "overline": {
+        "fontSize": 10,
+        "fontWeight": "400",
+        "letterSpacing": 1.5
+      }
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 16,
+    "lg": 24,
+    "xl": 32,
+    "xxl": 48
+  },
+  "borderRadius": {
+    "small": 4,
+    "medium": 8,
+    "large": 12,
+    "xl": 16
+  },
+  "elevation": {
+    "none": 0,
+    "small": 2,
+    "medium": 4,
+    "large": 8
+  }
+}

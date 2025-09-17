@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(./gradlew:*)",
+      "Bash(pkill:*)",
+      "Bash(npm start:*)",
+      "Bash(npx tsc:*)",
+      "Bash(timeout:*)",
+      "Bash(npm install:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(npx jest:*)",
+      "Bash(npx react-native start:*)",
+      "Bash(taskkill:*)",
+      "Bash(npx react-native run-android:*)",
+      "Bash(npm run android:*)",
+      "Bash(react-native init:*)",
+      "Bash(dir)",
+      "Bash(git rm:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

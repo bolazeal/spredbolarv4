@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPRED Project Tree Map Visualization</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #FF8C00;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #FF8C00;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #FF7700;
+        }
+        #treemap {
+            width: 100%;
+            height: 800px;
+            border: 2px solid #FF8C00;
+            border-radius: 10px;
+            background: #1a1a1a;
+        }
+        .node {
+            stroke: #fff;
+            stroke-width: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .node:hover {
+            stroke-width: 3px;
+            filter: brightness(1.2);
+        }
+        .node text {
+            font-size: 12px;
+            fill: white;
+            text-anchor: middle;
+            dominant-baseline: middle;
+            pointer-events: none;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+        .tooltip {
+            position: absolute;
+            padding: 10px;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            border-radius: 5px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+            max-width: 300px;
+            font-size: 12px;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .stat-item {
+            background: rgba(255,140,0,0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #FF8C00;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FF8C00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 SPRED Project Tree Map Visualization</h1>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">60+</div>
+                <div>Screens</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">45+</div>
+                <div>Components</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div>Services</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">5</div>
+                <div>Main Tabs</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button onclick="resetZoom()">Reset View</button>
+            <button onclick="sortBySize()">Sort by Size</button>
+            <button onclick="sortByName()">Sort by Name</button>
+        </div>
+
+        <svg id="treemap"></svg>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #3498db;"></div>
+                <span>Entry Points</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #9b59b6;"></div>
+                <span>Authentication</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #2ecc71;"></div>
+                <span>Home Stack</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #f39c12;"></div>
+                <span>Shorts Stack</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #e67e22;"></div>
+                <span>Upload Stack</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #34495e;"></div>
+                <span>Library Stack</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #16a085;"></div>
+                <span>Profile Stack</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #8e44ad;"></div>
+                <span>UI Components</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #95a5a6;"></div>
+                <span>Services</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #d35400;"></div>
+                <span>Theme</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #FF8C00;"></div>
+                <span>Updated</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        const data = {
+            "name": "SPRED Application",
+            "type": "root",
+            "color": "#1a1a1a",
+            "value": 1,
+            "children": [
+                {
+                    "name": "Application Entry",
+                    "type": "entry",
+                    "color": "#3498db",
+                    "value": 5,
+                    "children": [
+                        {"name": "Startup", "type": "screen", "color": "#3498db", "value": 1},
+                        {"name": "Splash", "type": "screen", "color": "#3498db", "value": 1},
+                        {"name": "Loader", "type": "screen", "color": "#3498db", "value": 1},
+                        {"name": "Landing", "type": "screen", "color": "#3498db", "value": 1},
+                        {"name": "Onboarding", "type": "screen", "color": "#3498db", "value": 1}
+                    ]
+                },
+                {
+                    "name": "Authentication",
+                    "type": "auth",
+                    "color": "#9b59b6",
+                    "value": 6,
+                    "children": [
+                        {"name": "Login", "type": "screen", "color": "#9b59b6", "value": 1},
+                        {"name": "SignIn", "type": "screen", "color": "#9b59b6", "value": 1},
+                        {"name": "Register", "type": "screen", "color": "#9b59b6", "value": 1},
+                        {"name": "Forgot Password", "type": "screen", "color": "#9b59b6", "value": 1},
+                        {"name": "Phone Verification", "type": "screen", "color": "#9b59b6", "value": 1},
+                        {"name": "Auth Checker", "type": "screen", "color": "#9b59b6", "value": 1}
+                    ]
+                },
+                {
+                    "name": "Home Stack",
+                    "type": "stack",
+                    "color": "#2ecc71",
+                    "value": 15,
+                    "children": [
+                        {"name": "Homepage", "type": "screen", "color": "#2ecc71", "value": 2, "isRoot": true},
+                        {"name": "Movie Details", "type": "screen", "color": "#2ecc71", "value": 2},
+                        {"name": "Play Videos", "type": "screen", "color": "#2ecc71", "value": 2},
+                        {"name": "Search", "type": "screen", "color": "#2ecc71", "value": 1},
+                        {"name": "Live Player", "type": "screen", "color": "#2ecc71", "value": 2},
+                        {"name": "Categories", "type": "screen", "color": "#2ecc71", "value": 3},
+                        {"name": "Library Access", "type": "screen", "color": "#2ecc71", "value": 2},
+                        {"name": "Demos", "type": "screen", "color": "#2ecc71", "value": 1}
+                    ]
+                },
+                {
+                    "name": "Shorts Stack",
+                    "type": "stack",
+                    "color": "#f39c12",
+                    "value": 2,
+                    "children": [
+                        {"name": "Shorts", "type": "screen", "color": "#f39c12", "value": 1, "isRoot": true},
+                        {"name": "Shorts Player", "type": "screen", "color": "#f39c12", "value": 1}
+                    ]
+                },
+                {
+                    "name": "Upload Stack",
+                    "type": "stack",
+                    "color": "#e67e22",
+                    "value": 5,
+                    "children": [
+                        {"name": "Upload", "type": "screen", "color": "#e67e22", "value": 2, "isRoot": true},
+                        {"name": "Quality Selector", "type": "screen", "color": "#e67e22", "value": 1},
+                        {"name": "Media Picker", "type": "component", "color": "#e67e22", "value": 1},
+                        {"name": "Upload Progress", "type": "component", "color": "#e67e22", "value": 1}
+                    ]
+                },
+                {
+                    "name": "Library Stack",
+                    "type": "stack",
+                    "color": "#34495e",
+                    "value": 7,
+                    "children": [
+                        {"name": "Library", "type": "screen", "color": "#34495e", "value": 2, "isRoot": true},
+                        {"name": "Watch History", "type": "screen", "color": "#34495e", "value": 1},
+                        {"name": "Favorites", "type": "screen", "color": "#34495e", "value": 1},
+                        {"name": "Playlist", "type": "screen", "color": "#34495e", "value": 1},
+                        {"name": "Downloads", "type": "screen", "color": "#34495e", "value": 2}
+                    ]
+                },
+                {
+                    "name": "Profile Stack",
+                    "type": "stack",
+                    "color": "#16a085",
+                    "value": 20,
+                    "children": [
+                        {"name": "Account", "type": "screen", "color": "#16a085", "value": 2, "isRoot": true},
+                        {"name": "Financial", "type": "category", "color": "#16a085", "value": 4},
+                        {"name": "Settings", "type": "category", "color": "#16a085", "value": 3},
+                        {"name": "SPRED Features", "type": "category", "color": "#16a085", "value": 5},
+                        {"name": "Admin", "type": "category", "color": "#16a085", "value": 6}
+                    ]
+                },
+                {
+                    "name": "UI Components",
+                    "type": "components",
+                    "color": "#8e44ad",
+                    "value": 25,
+                    "children": [
+                        {"name": "Media Players", "type": "category", "color": "#8e44ad", "value": 8},
+                        {"name": "Layout", "type": "category", "color": "#8e44ad", "value": 5},
+                        {"name": "Content Display", "type": "category", "color": "#8e44ad", "value": 8},
+                        {"name": "Interactive", "type": "category", "color": "#8e44ad", "value": 4}
+                    ]
+                },
+                {
+                    "name": "Services",
+                    "type": "services",
+                    "color": "#95a5a6",
+                    "value": 8,
+                    "children": [
+                        {"name": "Auth Service", "type": "service", "color": "#95a5a6", "value": 1},
+                        {"name": "Wallet Service", "type": "service", "color": "#95a5a6", "value": 1},
+                        {"name": "Cache Service", "type": "service", "color": "#95a5a6", "value": 1},
+                        {"name": "Security Service", "type": "service", "color": "#95a5a6", "value": 1},
+                        {"name": "Other Services", "type": "service", "color": "#95a5a6", "value": 4}
+                    ]
+                },
+                {
+                    "name": "Theme & Styling",
+                    "type": "theme",
+                    "color": "#d35400",
+                    "value": 6,
+                    "children": [
+                        {"name": "Design System", "type": "theme", "color": "#d35400", "value": 3},
+                        {"name": "Themes", "type": "theme", "color": "#d35400", "value": 3}
+                    ]
+                }
+            ]
+        };
+
+        const width = document.getElementById('treemap').clientWidth;
+        const height = 800;
+
+        const svg = d3.select("#treemap")
+            .attr("width", width)
+            .attr("height", height);
+
+        const tooltip = d3.select("#tooltip");
+
+        const root = d3.hierarchy(data)
+            .sum(d => d.value)
+            .sort((a, b) => b.value - a.value);
+
+        const treemap = d3.treemap()
+            .size([width, height])
+            .padding(2)
+            .round(true);
+
+        treemap(root);
+
+        const leaf = svg.selectAll("g")
+            .data(root.leaves())
+            .join("g")
+            .attr("transform", d => `translate(${d.x0},${d.y0})`);
+
+        leaf.append("rect")
+            .attr("class", "node")
+            .attr("width", d => d.x1 - d.x0)
+            .attr("height", d => d.y1 - d.y0)
+            .attr("fill", d => d.data.color || "#ccc")
+            .attr("opacity", d => d.data.isRoot ? 0.9 : 0.7)
+            .on("mouseover", function(event, d) {
+                d3.select(this).attr("opacity", 1);
+                tooltip.style("opacity", 1)
+                    .html(`
+                        <strong>${d.data.name}</strong><br>
+                        Type: ${d.data.type}<br>
+                        Size: ${d.value}<br>
+                        ${d.data.isRoot ? '<em>Root Screen</em>' : ''}
+                        ${d.data.file ? `<br>File: ${d.data.file.split('/').pop()}` : ''}
+                    `)
+                    .style("left", (event.pageX + 10) + "px")
+                    .style("top", (event.pageY - 10) + "px");
+            })
+            .on("mouseout", function(event, d) {
+                d3.select(this).attr("opacity", d.data.isRoot ? 0.9 : 0.7);
+                tooltip.style("opacity", 0);
+            });
+
+        leaf.append("text")
+            .attr("x", d => (d.x1 - d.x0) / 2)
+            .attr("y", d => (d.y1 - d.y0) / 2)
+            .text(d => d.data.name)
+            .style("font-size", d => Math.min(14, (d.x1 - d.x0) / 8) + "px")
+            .style("display", d => (d.x1 - d.x0) > 40 ? "block" : "none");
+
+        function resetZoom() {
+            treemap(root);
+            leaf.transition()
+                .duration(750)
+                .attr("transform", d => `translate(${d.x0},${d.y0})`);
+
+            leaf.select("rect")
+                .transition()
+                .duration(750)
+                .attr("width", d => d.x1 - d.x0)
+                .attr("height", d => d.y1 - d.y0);
+
+            leaf.select("text")
+                .transition()
+                .duration(750)
+                .attr("x", d => (d.x1 - d.x0) / 2)
+                .attr("y", d => (d.y1 - d.y0) / 2);
+        }
+
+        function sortBySize() {
+            root.sort((a, b) => b.value - a.value);
+            resetZoom();
+        }
+
+        function sortByName() {
+            root.sort((a, b) => a.data.name.localeCompare(b.data.name));
+            resetZoom();
+        }
+
+        // Add zoom functionality
+        const zoom = d3.zoom()
+            .scaleExtent([0.5, 3])
+            .on("zoom", (event) => {
+                svg.attr("transform", event.transform);
+            });
+
+        svg.call(zoom);
+    </script>
+</body>
+</html>
