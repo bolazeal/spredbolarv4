@@ -1,11 +1,11 @@
 export const truncateText = (text: string) => {
-  const words = text.split('');
+  const words = text.split(' ');
   const truncatedWords = words.slice(0, 35);
-  const truncatedText = truncatedWords.join('');
+  const truncatedText = truncatedWords.join(' ');
 
-  if (words.length > 10) {
+  if (words.length > 35) {
     return truncatedText + '...';
   } else {
-    return truncatedText;
+    return text;
   }
 };
