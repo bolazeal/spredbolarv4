@@ -602,7 +602,7 @@ export const Homepage: React.FC<HomepageProps> = ({
               { text: 'Search', onPress: () => navigation.navigate('Search') },
               { text: 'Downloads', onPress: () => navigation.navigate('Download') },
               { text: 'Library', onPress: () => navigation.navigate('EnhancedLibrary', undefined) },
-              { text: 'Upload', onPress: () => navigation.navigate('UploadStack', undefined) },
+              { text: 'Upload', onPress: () => navigation.navigate('Upload', undefined) },
               { text: 'Cancel', style: 'cancel' },
             ]
           );

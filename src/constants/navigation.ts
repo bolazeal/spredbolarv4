@@ -12,35 +12,35 @@ export interface NavigationItem {
 
 export const NAVIGATION_ITEMS: NavigationItem[] = [
   {
-    name: 'HomeStack',
+    name: 'Home',
     component: null, // Will be imported in the navigator
     icon: ICONS.HOME,
     label: 'HOME',
     stackName: 'HomeStackNavigator',
   },
   {
-    name: 'ShortsStack',
+    name: 'ShortsTab',
     component: null, // Will be imported in the navigator
     icon: ICONS.SHORTS,
     label: 'SHORTS',
     stackName: 'ShortsStackNavigator',
   },
   {
-    name: 'UploadStack',
+    name: 'Upload',
     component: null, // Will be imported in the navigator
     icon: ICONS.PLUS,
     label: 'UPLOAD',
     stackName: 'UploadStackNavigator',
   },
   {
-    name: 'LibraryStack',
+    name: 'Library',
     component: null, // Will be imported in the navigator
     icon: ICONS.VIDEO_LIBRARY,
     label: 'LIBRARY',
     stackName: 'LibraryStackNavigator',
   },
   {
-    name: 'ProfileStack',
+    name: 'Profile',
     component: null, // Will be imported in the navigator
     icon: ICONS.USER,
     label: 'ME',

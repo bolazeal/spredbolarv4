@@ -15,7 +15,7 @@ import { CustomText } from '../CustomText/CustomText';
 import Icon from '../Icon/Icon';
 import { ICONS } from '../../constants/icons';
 import { SocialInteraction } from '../SocialInteraction/SocialInteraction';
-import LazyImage from '../LazyImage/LazyImage';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 import { LiveRating } from '../LiveRating/LiveRating';
 
 interface UserProfile {
@@ -239,7 +239,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({
       onPress={() => onContentPress?.(item.id)}
       activeOpacity={0.8}
     >
-      <LazyImage
+      <OptimizedImage
         source={{ uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image' }}
         style={styles.contentThumbnail}
         resizeMode="cover"

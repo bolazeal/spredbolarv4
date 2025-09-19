@@ -49,7 +49,7 @@ const SpredProfile = () => {
   };
 
   const navigateToSpredWallet = () => {
-    navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'SpredWallet' } });
+    navigation.navigate('Main', { screen: 'Profile', params: { screen: 'SpredWallet' } });
   };
 
   

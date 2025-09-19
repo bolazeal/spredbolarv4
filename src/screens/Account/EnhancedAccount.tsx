@@ -208,15 +208,15 @@ const EnhancedAccount = () => {
 
   const menuItems = [
     { icon: ICONS.PERSON, title: 'Edit Profile', onPress: handleEditProfile },
-    { icon: ICONS.DASHBOARD, title: 'Creator Dashboard', onPress: () => navigation.navigate('Main', { screen: 'UploadStack', params: { screen: 'CreatorDashboard' } }) },
-    { icon: ICONS.ACCOUNT_BALANCE_WALLET, title: 'Spred Wallet', onPress: () => navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'SpredWallet' } }) },
-    //{ icon: ICONS.HISTORY, title: 'Watch History', onPress: () => navigation.navigate('Main', { screen: 'LibraryStack', params: { screen: 'WatchHistory' } }) },//
-    { icon: ICONS.FAVORITE, title: 'My Favorites', onPress: () => navigation.navigate('Main', { screen: 'LibraryStack', params: { screen: 'Favorites' } }) },
-    { icon: ICONS.DOWNLOAD, title: 'Downloads', onPress: () => navigation.navigate('Main', { screen: 'LibraryStack', params: { screen: 'Download' } }) },
-    { icon: ICONS.SETTINGS, title: 'Settings', onPress: () => navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'Settings' } }) },
-    { icon: ICONS.INFO, title: 'Notifications', onPress: () => navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'Notifications' } }) },
-    { icon: ICONS.INFO, title: 'Help & Support', onPress: () => navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'Help' } }) },
-    { icon: ICONS.INFO, title: 'About', onPress: () => navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'About' } }) },
+    { icon: ICONS.DASHBOARD, title: 'Creator Dashboard', onPress: () => navigation.navigate('Main', { screen: 'Upload', params: { screen: 'CreatorDashboard' } }) },
+    { icon: ICONS.ACCOUNT_BALANCE_WALLET, title: 'Spred Wallet', onPress: () => navigation.navigate('Main', { screen: 'Profile', params: { screen: 'SpredWallet' } }) },
+    //{ icon: ICONS.HISTORY, title: 'Watch History', onPress: () => navigation.navigate('Main', { screen: 'Library', params: { screen: 'WatchHistory' } }) },//
+    { icon: ICONS.FAVORITE, title: 'My Favorites', onPress: () => navigation.navigate('Main', { screen: 'Library', params: { screen: 'Favorites' } }) },
+    { icon: ICONS.DOWNLOAD, title: 'Downloads', onPress: () => navigation.navigate('Main', { screen: 'Library', params: { screen: 'Download' } }) },
+    { icon: ICONS.SETTINGS, title: 'Settings', onPress: () => navigation.navigate('Main', { screen: 'Profile', params: { screen: 'Settings' } }) },
+    { icon: ICONS.INFO, title: 'Notifications', onPress: () => navigation.navigate('Main', { screen: 'Profile', params: { screen: 'Notifications' } }) },
+    { icon: ICONS.INFO, title: 'Help & Support', onPress: () => navigation.navigate('Main', { screen: 'Profile', params: { screen: 'Help' } }) },
+    { icon: ICONS.INFO, title: 'About', onPress: () => navigation.navigate('Main', { screen: 'Profile', params: { screen: 'About' } }) },
     { icon: ICONS.LOGOUT, title: 'Logout', onPress: handleLogout, isDestructive: true },
   ];
 
@@ -360,15 +360,15 @@ const EnhancedAccount = () => {
         <View style={styles.quickActionsContainer}>
           <Text style={styles.sectionTitle}>Quick Actions</Text>
           <View style={styles.quickActions}>
-            <TouchableOpacity style={styles.quickActionButton} onPress={() => navigation.navigate('Main', { screen: 'LibraryStack', params: { screen: 'WatchHistory' } })}>
+            <TouchableOpacity style={styles.quickActionButton} onPress={() => navigation.navigate('Main', { screen: 'Library', params: { screen: 'WatchHistory' } })}>
               <Icon name={ICONS.HISTORY} size={20} color="#F45303" />
               <Text style={styles.quickActionText}>History</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.quickActionButton} onPress={() => navigation.navigate('Main', { screen: 'LibraryStack', params: { screen: 'Favorites' } })}>
+            <TouchableOpacity style={styles.quickActionButton} onPress={() => navigation.navigate('Main', { screen: 'Library', params: { screen: 'Favorites' } })}>
               <Icon name={ICONS.FAVORITE} size={20} color="#F45303" />
               <Text style={styles.quickActionText}>Favorites</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.quickActionButton} onPress={() => navigation.navigate('Main', { screen: 'LibraryStack', params: { screen: 'Download' } })}>
+            <TouchableOpacity style={styles.quickActionButton} onPress={() => navigation.navigate('Main', { screen: 'Library', params: { screen: 'Download' } })}>
               <Icon name={ICONS.DOWNLOAD} size={20} color="#F45303" />
               <Text style={styles.quickActionText}>Downloads</Text>
             </TouchableOpacity>
@@ -414,7 +414,7 @@ const EnhancedAccount = () => {
         <View style={styles.sectionContainer}>
           <View style={styles.header}>
             <Text style={styles.title}>Transaction History</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'SpredWallet' } })}>
+            <TouchableOpacity onPress={() => navigation.navigate('Main', { screen: 'Profile', params: { screen: 'SpredWallet' } })}>
               <Text style={styles.seeAll}>See All</Text>
             </TouchableOpacity>
           </View>

@@ -18,7 +18,7 @@ import { mockMovieData } from '../../utils/mockData';
 import { useDebounce } from '../../hooks/useDebounce';
 import CacheService from '../../services/CacheService';
 import AnalyticsService from '../../services/AnalyticsService';
-import LazyImage from '../../components/LazyImage/LazyImage';
+import OptimizedImage from '../../components/OptimizedImage/OptimizedImage';
 
 const { width: screenWidth } = Dimensions.get('window');
 
@@ -312,7 +312,7 @@ const Search: React.FC<SearchProps> = ({
       onPress={() => handleContentPress(item)}
       activeOpacity={0.8}
     >
-      <LazyImage
+      <OptimizedImage
         source={{
                         uri: item.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
                       }}
@@ -389,7 +389,7 @@ const Search: React.FC<SearchProps> = ({
       onPress={() => handleContentPress(item)}
       activeOpacity={0.8}
     >
-      <LazyImage
+      <OptimizedImage
         source={{
                         uri: item.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
                       }}

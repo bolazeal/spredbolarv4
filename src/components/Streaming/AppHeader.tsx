@@ -115,7 +115,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             <Icon name={ICONS.SEARCH} size={24} color={colors.text} />
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => navigation?.navigate('Main', { screen: 'ProfileStack', params: { screen: 'Notifications' } })}
+            onPress={() => navigation?.navigate('Main', { screen: 'Profile', params: { screen: 'Notifications' } })}
             style={styles.actionButton}
           >
             <Icon name={ICONS.BELL} size={24} color={colors.text} />

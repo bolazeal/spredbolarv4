@@ -258,7 +258,7 @@ const PlayVideos: React.FC<PlayVideosProps> = ({
   const onViewDownloadsPress = () => {
     console.log('View downloads');
     // Navigate to enhanced library screen with downloads tab active
-    (navigation as any).navigate('LibraryStack', { screen: 'EnhancedLibrary' });
+    (navigation as any).navigate('Library', { screen: 'EnhancedLibrary' });
   };
 
   const onDownloadPress = () => {

@@ -13,7 +13,7 @@ import { ICONS } from '../../constants/icons';
 import UserService from '../../services/user/UserService';
 import { Transaction } from '../../types/user';
 import { useNavigation } from '@react-navigation/native';
-import { ProfileStackNavigationProp } from '../../@types/navigation';
+import { ProfileStackScreenProps } from '../../@types/navigation';
 
 interface TransactionHistoryProps {
   onRefresh?: () => void;
@@ -28,7 +28,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
   limit = 5, // Default to showing 5 transactions
   demoMode = false // Default to false
 }) => {
-  const navigation = useNavigation<ProfileStackNavigationProp>();
+  const navigation = useNavigation<ProfileStackScreenProps<any>>;
   const [transactions, setTransactions] = useState<Transaction[]>([]);
 
   useEffect(() => {
@@ -105,7 +105,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
 
   const handleSeeAll = () => {
     // Navigate to full transaction history screen
-    navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'SpredWallet' } });
+    navigation.navigate('Main', { screen: 'Profile', params: { screen: 'SpredWallet' } });
   };
 
   const formatAmount = (amount: number, type: 'expenditure' | 'revenue') => {

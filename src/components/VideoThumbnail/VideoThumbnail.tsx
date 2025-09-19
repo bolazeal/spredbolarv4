@@ -2,7 +2,7 @@ import React from 'react';
 import { View, TouchableOpacity, StyleSheet, Text } from 'react-native';
 import { Icon } from '../Icon/Icon';
 import { ICONS } from '../../constants/icons';
-import LazyImage from '../LazyImage/LazyImage';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 
 interface VideoThumbnailProps {
   source: { uri: string };
@@ -27,7 +27,7 @@ const VideoThumbnail: React.FC<VideoThumbnailProps> = ({
       onPress={onPress}
       activeOpacity={0.8}
     >
-      <LazyImage
+      <OptimizedImage
         source={source}
         style={styles.thumbnail}
         placeholder={

@@ -8,11 +8,49 @@ import {
   Platform,
   StatusBar,
   ActivityIndicator,
+  BackHandler,
+  Modal,
 } from 'react-native';
 import Video from 'react-native-video';
 import { Icon } from '../../components/Icon/Icon';
 import { ICONS } from '../../constants/icons';
 import { useNavigation } from '@react-navigation/native';
+
+// Safe orientation handling
+const safeGetOrientation = (callback: (orientation: string) => void) => {
+  try {
+    const { width, height } = Dimensions.get('window');
+    const orientation = width > height ? 'LANDSCAPE' : 'PORTRAIT';
+    callback(orientation);
+  } catch (error) {
+    console.log('Orientation detection error:', error);
+    callback('PORTRAIT');
+  }
+};
+
+const safeAddOrientationListener = (callback: (orientation: string) => void) => {
+  const listener = Dimensions.addEventListener('change', ({ window: { width, height } }) => {
+    const orientation = width > height ? 'LANDSCAPE' : 'PORTRAIT';
+    callback(orientation);
+  });
+  return listener.remove;
+};
+
+const safeRemoveOrientationListener = (removeListener: () => void) => {
+  try {
+    removeListener();
+  } catch (error) {
+    console.log('Error removing orientation listener:', error);
+  }
+};
+
+const safeUnlockAllOrientations = () => {
+  // No-op - orientation locking handled at app level
+};
+
+const safeLockToPortrait = () => {
+  // No-op - orientation locking handled at app level
+};
 
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
@@ -37,29 +75,36 @@ const SPACING = {
 
 interface VideoPlayerProps {
   videoUrl: string;
-  isFullscreen: boolean;
-  onFullscreenChange: (isFullscreen: boolean) => void;
+  isFullscreen?: boolean;
+  onFullscreenChange?: (isFullscreen: boolean) => void;
   videoHeaders?: Record<string, string>;
   onError?: (error: any) => void;
   onLoad?: (data: any) => void;
   onProgress?: (data: any) => void;
+  onPlayPause?: (paused: boolean) => void;
+  onLoadStart?: () => void;
   paused?: boolean;
   autoPlay?: boolean;
   muted?: boolean;
   loop?: boolean;
-  resizeMode?: 'cover' | 'contain' | 'stretch';
+  resizeMode?: 'cover' | 'contain' | 'stretch' | 'none';
   showBackButton?: boolean;
   onBackPress?: () => void;
+  autoFullscreen?: boolean;
+  style?: any;
+  source?: any;
 }
 
 export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
   videoUrl,
-  isFullscreen,
+  isFullscreen = false,
   onFullscreenChange,
   videoHeaders,
   onError,
   onLoad,
   onProgress,
+  onPlayPause,
+  onLoadStart,
   paused = false,
   autoPlay = true,
   muted = false,
@@ -67,6 +112,9 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
   resizeMode = 'cover',
   showBackButton = false,
   onBackPress,
+  autoFullscreen = true,
+  style,
+  source,
 }, ref) => {
   const [isPlaying, setIsPlaying] = useState(autoPlay && !paused);
   const [currentTime, setCurrentTime] = useState(0);
@@ -75,9 +123,15 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
   const [isBuffering, setIsBuffering] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [dragTime, setDragTime] = useState(0);
+  const [internalFullscreen, setInternalFullscreen] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [currentOrientation, setCurrentOrientation] = useState('PORTRAIT');
 
   const videoRef = useRef<any>(null);
   const navigation = useNavigation<any>();
+  const controlsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const actualFullscreen = isFullscreen || internalFullscreen;
 
   // Forward ref to video element
   useImperativeHandle(ref, () => ({
@@ -100,9 +154,90 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
     setIsPlaying(!paused);
   }, [paused]);
 
+  // Auto-hide controls
+  useEffect(() => {
+    if (showControls && !isPlaying && !isBuffering && !isLoading) {
+      controlsTimeoutRef.current = setTimeout(() => {
+        setShowControls(false);
+      }, 3000);
+    }
+
+    return () => {
+      if (controlsTimeoutRef.current) {
+        clearTimeout(controlsTimeoutRef.current);
+      }
+    };
+  }, [showControls, isPlaying, isBuffering, isLoading]);
+
+  // Handle Android back button in fullscreen mode
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (actualFullscreen) {
+        exitFullscreen();
+        return true;
+      }
+      return false;
+    });
+
+    return () => backHandler.remove();
+  }, [actualFullscreen]);
+
+  // Orientation handling
+  useEffect(() => {
+    if (!autoFullscreen) return;
+
+    const handleOrientationChange = (orientation: string) => {
+      setCurrentOrientation(orientation);
+      console.log('📱 VideoPlayer - Orientation changed to:', orientation);
+    };
+
+    // Get initial orientation
+    safeGetOrientation((orientation) => {
+      setCurrentOrientation(orientation);
+      console.log('📱 VideoPlayer - Initial orientation:', orientation);
+    });
+
+    // Listen for orientation changes
+    const removeListener = safeAddOrientationListener(handleOrientationChange);
+
+    return () => {
+      safeRemoveOrientationListener(removeListener);
+    };
+  }, [autoFullscreen]);
+
+  // Auto-toggle fullscreen based on orientation
+  useEffect(() => {
+    if (!autoFullscreen) return;
+
+    if (currentOrientation.includes('LANDSCAPE') && !actualFullscreen) {
+      console.log('🔄 VideoPlayer - Auto-entering fullscreen due to landscape orientation');
+      enterFullscreen();
+    } else if (currentOrientation === 'PORTRAIT' && actualFullscreen && !isFullscreen) {
+      console.log('🔄 VideoPlayer - Auto-exiting fullscreen due to portrait orientation');
+      exitFullscreen();
+    }
+  }, [currentOrientation, actualFullscreen, autoFullscreen, isFullscreen]);
+
   // Handle video buffering
   const handleBuffer = (buffer: { isBuffering: boolean }) => {
     setIsBuffering(buffer.isBuffering);
+  };
+
+  // Fullscreen management
+  const enterFullscreen = () => {
+    console.log('🔄 Entering fullscreen mode');
+    setInternalFullscreen(true);
+    StatusBar.setHidden(true);
+    safeUnlockAllOrientations();
+    onFullscreenChange?.(true);
+  };
+
+  const exitFullscreen = () => {
+    console.log('🔄 Exiting fullscreen mode');
+    setInternalFullscreen(false);
+    StatusBar.setHidden(false);
+    safeLockToPortrait();
+    onFullscreenChange?.(false);
   };
 
   // Seek to time
@@ -124,8 +259,10 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
 
   // Update existing functions
   const togglePlayPause = () => {
-    setIsPlaying(!isPlaying);
+    const newPlayingState = !isPlaying;
+    setIsPlaying(newPlayingState);
     setShowControls(true);
+    onPlayPause?.(!newPlayingState);
   };
 
   const handleProgress = (data: any) => {
@@ -135,7 +272,25 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
 
   const handleLoad = (data: any) => {
     setDuration(data.duration);
+    setIsLoading(false);
     onLoad?.(data);
+  };
+
+  const handleLoadStart = () => {
+    console.log('🔄 Video load started');
+    setIsLoading(true);
+    onLoadStart?.();
+  };
+
+  const handleError = (error: any) => {
+    console.error('❌ Video error:', error);
+    setIsLoading(false);
+    setIsBuffering(false);
+    onError?.(error);
+  };
+
+  const handleVideoPress = () => {
+    setShowControls(!showControls);
   };
 
   // Handle orientation and fullscreen changes
@@ -155,40 +310,57 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
 
   const progressPercent = duration > 0 ? (isDragging ? dragTime / duration : currentTime / duration) : 0;
 
-  return (
-    <View style={[
-      styles.container,
-      isFullscreen && styles.fullscreenContainer
-    ]}>
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor={COLORS.background}
-        translucent={Platform.OS === 'android'}
-        hidden={isFullscreen}
-      />
+  const videoSource = source || {
+  uri: videoUrl,
+  headers: videoHeaders,
+};
 
-      {/* Video Player */}
-      <Video
-        ref={videoRef}
-        source={{
-          uri: videoUrl,
-          headers: videoHeaders,
-        }}
-        style={styles.video}
-        paused={!isPlaying}
-        resizeMode={resizeMode}
-        repeat={loop}
-        muted={muted}
-        volume={1.0}
-        onProgress={handleProgress}
-        onLoad={handleLoad}
-        onError={onError}
-        onEnd={() => setIsPlaying(false)}
-        onBuffer={handleBuffer}
-        onSeek={(data) => setCurrentTime(data.currentTime)}
-        ignoreSilentSwitch="ignore"
-        playInBackground={false}
-        />
+const containerStyle = actualFullscreen ? styles.fullscreenContainer : [styles.container, style];
+
+return (
+  <View style={containerStyle}>
+    <StatusBar
+      barStyle="light-content"
+      backgroundColor={COLORS.background}
+      translucent={Platform.OS === 'android'}
+      hidden={actualFullscreen}
+    />
+
+    {/* Video Player */}
+    <Video
+      ref={videoRef}
+      source={videoSource}
+      style={actualFullscreen ? styles.fullscreenVideo : styles.video}
+      paused={!isPlaying}
+      resizeMode={resizeMode}
+      repeat={loop}
+      muted={muted}
+      volume={1.0}
+      onProgress={handleProgress}
+      onLoad={handleLoad}
+      onLoadStart={handleLoadStart}
+      onError={handleError}
+      onEnd={() => setIsPlaying(false)}
+      onBuffer={handleBuffer}
+      onSeek={(data) => setCurrentTime(data.currentTime)}
+      ignoreSilentSwitch="ignore"
+      playInBackground={false}
+      playWhenInactive={false}
+    />
+
+    {/* Touch overlay for controls */}
+    <TouchableOpacity
+      style={StyleSheet.absoluteFillObject}
+      onPress={handleVideoPress}
+      activeOpacity={1}
+    >
+      {/* Loading Indicator */}
+      {isLoading && (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={COLORS.primary} />
+          <Text style={styles.loadingText}>Loading...</Text>
+        </View>
+      )}
 
       {/* Buffering Indicator */}
       {isBuffering && (
@@ -204,18 +376,32 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
           {/* Top Controls */}
           <View style={styles.topControls}>
             {/* Back Button */}
-            {showBackButton && (
+            {(showBackButton || actualFullscreen) && (
               <TouchableOpacity
                 style={styles.controlButton}
-                onPress={onBackPress || (() => navigation.goBack())}
+                onPress={actualFullscreen ? exitFullscreen : (onBackPress || (() => navigation.goBack()))}
                 activeOpacity={0.7}
               >
-                <Icon name={ICONS.ARROW_LEFT} size={20} color={COLORS.text} />
+                <Icon name={actualFullscreen ? ICONS.MINIMIZE : ICONS.ARROW_LEFT} size={20} color={COLORS.text} />
               </TouchableOpacity>
             )}
           </View>
 
-  
+          {/* Center Play/Pause Button for fullscreen */}
+          {actualFullscreen && (
+            <TouchableOpacity
+              style={styles.largePlayPauseButton}
+              onPress={togglePlayPause}
+              activeOpacity={0.7}
+            >
+              <Icon
+                name={isPlaying ? ICONS.PAUSE : ICONS.PLAY}
+                size={48}
+                color={COLORS.text}
+              />
+            </TouchableOpacity>
+          )}
+
           {/* Bottom Controls */}
           <View style={styles.bottomControls}>
             {/* Play/Pause Button */}
@@ -244,18 +430,11 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
             {/* Fullscreen Button */}
             <TouchableOpacity
               style={styles.controlButton}
-              onPress={() => {
-                navigation.navigate('FullscreenVideoPlayer', {
-                  videoUrl: videoUrl,
-                  currentTime: currentTime,
-                  duration: duration,
-                  isPlaying: isPlaying
-                });
-              }}
+              onPress={actualFullscreen ? exitFullscreen : enterFullscreen}
               activeOpacity={0.7}
             >
               <Icon
-                name={isFullscreen ? ICONS.MINIMIZE : ICONS.MAXIMIZE}
+                name={actualFullscreen ? ICONS.MINIMIZE : ICONS.MAXIMIZE}
                 size={16}
                 color={COLORS.text}
               />
@@ -263,17 +442,9 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
           </View>
         </View>
       )}
-
-      {/* Touch to show controls */}
-      {!showControls && (
-        <TouchableOpacity
-          style={styles.touchToShowControls}
-          onPress={() => setShowControls(true)}
-          activeOpacity={0.7}
-        />
-      )}
-    </View>
-  );
+    </TouchableOpacity>
+  </View>
+);
 });
 
 const styles = StyleSheet.create({
@@ -298,6 +469,14 @@ const styles = StyleSheet.create({
     height: '100%',
     backgroundColor: '#000',
   },
+  fullscreenVideo: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    backgroundColor: '#000',
+  },
   controlsOverlay: {
     position: 'absolute',
     top: 0,
@@ -306,6 +485,23 @@ const styles = StyleSheet.create({
     bottom: 0,
     backgroundColor: 'rgba(0, 0, 0, 0.3)',
   },
+  loadingContainer: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: [{ translateX: -25 }, { translateY: -25 }],
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    borderRadius: 8,
+    padding: SPACING.md,
+  },
+  loadingText: {
+    color: COLORS.text,
+    fontSize: 12,
+    marginTop: SPACING.xs,
+    fontWeight: '500',
+  },
   bufferingIndicator: {
     position: 'absolute',
     top: '50%',
@@ -313,12 +509,27 @@ const styles = StyleSheet.create({
     transform: [{ translateX: -25 }, { translateY: -25 }],
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.7)',
+    borderRadius: 8,
+    padding: SPACING.md,
   },
   bufferingText: {
     color: COLORS.text,
     fontSize: 12,
     marginTop: SPACING.xs,
     fontWeight: '500',
+  },
+  largePlayPauseButton: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: [{ translateX: -40 }, { translateY: -40 }],
   },
   topControls: {
     position: 'absolute',

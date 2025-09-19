@@ -18,7 +18,7 @@ import { useTheme } from '../../theme';
 import { CustomText } from '../CustomText/CustomText';
 import { Icon } from '../Icon';
 import { ICONS } from '../../constants/icons';
-import LazyImage from '../LazyImage/LazyImage';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 
 interface CommunityMember {
   id: string;
@@ -391,7 +391,7 @@ export const Community: React.FC<CommunityProps> = ({
       <View style={styles.groupHeader}>
         <View style={[styles.groupAvatar, { backgroundColor: colors.primary }]}>
           {item.avatar ? (
-            <LazyImage
+            <OptimizedImage
               source={{
               uri: item.avatar || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
             }}
@@ -722,7 +722,7 @@ const GroupDetails: React.FC<{
         {/* Cover and Avatar */}
         <View style={styles.groupCoverContainer}>
           {group.cover ? (
-            <LazyImage
+            <OptimizedImage
               source={{
               uri: group.cover || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
             }}
@@ -734,7 +734,7 @@ const GroupDetails: React.FC<{
           )}
           <View style={[styles.groupAvatarLarge, { backgroundColor: colors.primary }]}>
             {group.avatar ? (
-              <LazyImage
+              <OptimizedImage
                 source={{
                 uri: group.avatar || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
               }}

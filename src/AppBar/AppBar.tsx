@@ -15,6 +15,7 @@ import { Icon } from '../components/Icon';
 import { ICONS } from '../constants/icons';
 import { NetworkStatus } from '../components/NetworkStatus';
 import SpredLogo from '../components/Logo/SpredLogo';
+import { ApplicationStackParamList } from '../@types/navigation';
 
 import NotificationService from '../services/NotificationService';
 
@@ -43,7 +44,7 @@ const AppBar: React.FC<AppBarProps> = React.memo(({
   onNotificationsPress
 }) => {
   const { colors } = useTheme();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const [unreadCount, setUnreadCount] = useState(0);
   const searchScaleValue = useRef(new Animated.Value(1)).current;
   const notificationScaleValue = useRef(new Animated.Value(1)).current;
@@ -82,7 +83,7 @@ const AppBar: React.FC<AppBarProps> = React.memo(({
       onSearchPress();
     } else {
       // Default navigation to search screen
-      navigation.navigate('Search' as never);
+      navigation.navigate('Search');
     }
   };
 
@@ -106,9 +107,9 @@ const AppBar: React.FC<AppBarProps> = React.memo(({
       onNotificationsPress();
     } else {
       // Default navigation to notifications screen - using correct nested navigation
-      navigation.navigate('Main' as any, { 
-        screen: 'ProfileStack', 
-        params: { screen: 'Notifications' } 
+      navigation.navigate('Main', {
+        screen: 'Profile',
+        params: { screen: 'Notifications' }
       });
     }
     

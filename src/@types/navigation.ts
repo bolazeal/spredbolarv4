@@ -93,6 +93,9 @@ export type MainTabParamList = {
   Profile: undefined;
 };
 
+// Add navigation props for the main tab navigator
+export type MainTabNavigationProp<T extends keyof MainTabParamList> = any;
+
 export type ApplicationStackParamList = {
   Startup: undefined;
   Main: undefined;

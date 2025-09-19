@@ -13,7 +13,7 @@ import { useTheme } from '../../theme';
 import { CustomText } from '../CustomText/CustomText';
 import { Icon } from '../Icon';
 import { ICONS } from '../../constants/icons';
-import LazyImage from '../LazyImage/LazyImage';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 
 interface TrendingItem {
   id: string;
@@ -280,7 +280,7 @@ export const Trending: React.FC<TrendingProps> = ({
 
       {/* Thumbnail */}
       <View style={styles.thumbnailContainer}>
-        <LazyImage
+        <OptimizedImage
           source={{ uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image' }}
           style={styles.thumbnail}
           resizeMode="cover"

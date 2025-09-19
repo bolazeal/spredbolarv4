@@ -13,7 +13,7 @@ import { CustomText } from '../CustomText/CustomText';
 import { Icon } from '../Icon';
 import { ICONS } from '../../constants/icons';
 import { SocialInteraction } from '../SocialInteraction/SocialInteraction';
-import LazyImage from '../LazyImage/LazyImage';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 
 interface SocialPost {
   id: string;
@@ -324,7 +324,7 @@ export const SocialFeed: React.FC<SocialFeedProps> = ({
           onPress={() => onPostPress?.(post.id)}
           activeOpacity={0.8}
         >
-          <LazyImage
+          <OptimizedImage
             source={{ uri: post.mediaUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image' }}
             style={styles.mediaImage}
             resizeMode="cover"

@@ -157,23 +157,23 @@ const BottomTab = () => {
       }}
     >
       <Tabs.Screen
-        name="HomeStack"
+        name="Home"
         component={HomeStackNavigator}
       />
       <Tabs.Screen
-        name="ShortsStack"
+        name="ShortsTab"
         component={ShortsStackNavigator}
       />
       <Tabs.Screen
-        name="UploadStack"
+        name="Upload"
         component={UploadStackNavigator}
       />
       <Tabs.Screen
-        name="LibraryStack"
+        name="Library"
         component={LibraryStackNavigator}
       />
       <Tabs.Screen
-        name="ProfileStack"
+        name="Profile"
         component={ProfileStackNavigator}
       />
     </Tabs.Navigator>

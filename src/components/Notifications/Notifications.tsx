@@ -14,6 +14,7 @@ import { useTheme } from '../../theme';
 import { CustomText } from '../CustomText/CustomText';
 import { Icon } from '../Icon';
 import { ICONS } from '../../constants/icons';
+import OptimizedImage from '../OptimizedImage/OptimizedImage';
 
 interface Notification {
   id: string;
@@ -369,7 +370,7 @@ export const Notifications: React.FC<NotificationsProps> = ({
 
         {/* Thumbnail */}
         {item.content?.thumbnail && (
-          <LazyImage
+          <OptimizedImage
             source={{ uri: item.content.thumbnail }}
             style={styles.thumbnail}
             resizeMode="cover"
