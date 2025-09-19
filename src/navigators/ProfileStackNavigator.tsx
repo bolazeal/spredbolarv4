@@ -47,7 +47,7 @@ const ProfileStackNavigator = () => {
       <Stack.Screen name="Admin" component={Admin} />
       <Stack.Screen name="Performance" component={Performance} />
       <Stack.Screen name="Analytics" component={Analytics} />
-    </Stack.Navigator>
+      </Stack.Navigator>
   );
 };
 

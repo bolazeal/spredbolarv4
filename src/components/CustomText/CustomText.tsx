@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, TextStyle } from 'react-native';
-import { Fonts, DefaultVariables } from '../../theme';
+import Fonts from '../../theme/Fonts';
+import DefaultVariables from '../../theme/Variables';
 
 interface CustomTextProps {
   children: React.ReactNode;

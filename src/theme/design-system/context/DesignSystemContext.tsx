@@ -1,23 +1,13 @@
 import React, { createContext, useContext, useState, useMemo, useEffect } from 'react';
 import { DesignTokens } from '../tokens';
-import { ThemeConfig, ThemeMode, StyleHelpers, ComponentFactory } from '../types';
-
-// Design System Context
-interface DesignSystemContextType {
-  theme: ThemeConfig;
-  helpers: StyleHelpers;
-  components: ComponentFactory;
-  mode: ThemeMode;
-  setMode: (mode: ThemeMode) => void;
-  isDarkMode: boolean;
-}
+import { ThemeConfig, ThemeMode, StyleHelpers, ComponentFactory, DesignSystemContextType } from '../types';
 
 const DesignSystemContext = createContext<DesignSystemContextType | undefined>(undefined);
 
 // Style helpers implementation
 const createStyleHelpers = (theme: ThemeConfig): StyleHelpers => ({
-  spacing: (value: keyof typeof DesignTokens.spacing.named) =>
-    DesignTokens.spacing.named[value],
+  spacing: (value: keyof typeof DesignTokens.spacing) =>
+    DesignTokens.spacing[value],
 
   color: (path: string) => {
     // Simple path resolution for colors (e.g., 'primary.500', 'text.primary')
@@ -107,7 +97,7 @@ export const DesignSystemProvider: React.FC<{ children: React.ReactNode }> = ({ 
 };
 
 // Hook to use design system
-export const useDesignSystem = () => {
+export const useDesignSystem = (): DesignSystemContextType => {
   const context = useContext(DesignSystemContext);
   if (!context) {
     throw new Error('useDesignSystem must be used within a DesignSystemProvider');

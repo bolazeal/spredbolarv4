@@ -19,6 +19,10 @@ try {
   p2pAvailable = false;
 }
 
+type Props = {
+  url: string;
+};
+
 export default function SpredShare({ url }: Props) {
   const [clients, setClients] = useState<Array<string>>([]);
   const [connection, setConnection] = useState<any>();
@@ -121,10 +125,6 @@ export default function SpredShare({ url }: Props) {
     </View>
   );
 }
-
-type Props = {
-  url: string;
-};
 
 const styles = StyleSheet.create({
   container: {

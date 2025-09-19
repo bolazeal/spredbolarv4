@@ -94,7 +94,8 @@ const ConfirmEmail = ({ route }: { route: any }) => {
     >
       <ImageBackground
         source={require('../../../assets/background.png')}
-        style={{ flex: 1, resizeMode: 'cover', justifyContent: 'center' }}
+        resizeMode="cover"
+        style={{ flex: 1, justifyContent: 'center' }}
       >
         <View
           style={{

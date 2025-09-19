@@ -201,7 +201,7 @@ const ProfileExample: React.FC = () => {
             </View>
             <View style={styles.statItem}>
               <DesignText variant="label">Engagement Rate</DesignText>
-              <DesignProgress value={90} showLabel color={color.semantic.success} style={styles.progress} />
+              <DesignProgress value={90} showLabel color={color('successBackground')} style={styles.progress} />
             </View>
           </View>
         </DesignCard>
@@ -240,90 +240,90 @@ const ProfileExample: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: color.background.primary,
+    backgroundColor: color('background'),
   },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: spacing.get('lg'),
-    backgroundColor: color.background.secondary,
+    padding: spacing('lg'),
+    backgroundColor: color('gray100'),
   },
   headerText: {
-    marginLeft: spacing.get('lg'),
+    marginLeft: spacing('lg'),
     flex: 1,
   },
   subtitle: {
-    color: color.text.secondary,
-    marginTop: spacing.get('xs'),
+    color: color('textSecondary'),
+    marginTop: spacing('xs'),
   },
   badgeContainer: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
-    marginTop: spacing.get('sm'),
+    gap: spacing('sm'),
+    marginTop: spacing('sm'),
   },
   statsRow: {
     flexDirection: 'row',
-    padding: spacing.get('lg'),
-    gap: spacing.get('md'),
+    padding: spacing('lg'),
+    gap: spacing('md'),
   },
   statCard: {
     flex: 1,
     alignItems: 'center',
-    padding: spacing.get('md'),
+    padding: spacing('md'),
   },
   statNumber: {
-    marginBottom: spacing.get('xs'),
+    marginBottom: spacing('xs'),
   },
   section: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
   },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   editForm: {
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   saveButton: {
-    marginTop: spacing.get('lg'),
+    marginTop: spacing('lg'),
   },
   infoContainer: {
-    gap: spacing.get('lg'),
+    gap: spacing('lg'),
   },
   infoRow: {
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
   },
   infoLabel: {
-    color: color.text.tertiary,
+    color: color('textMuted'),
   },
   settingsList: {
-    gap: spacing.get('lg'),
+    gap: spacing('lg'),
   },
   settingItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: spacing.get('md'),
+    paddingVertical: spacing('md'),
     borderBottomWidth: 1,
-    borderBottomColor: color.border.default,
+    borderBottomColor: color('border'),
   },
   statsContainer: {
-    gap: spacing.get('lg'),
+    gap: spacing('lg'),
   },
   statItem: {
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
   },
   progress: {
-    marginTop: spacing.get('sm'),
+    marginTop: spacing('sm'),
   },
   actionButton: {
-    marginBottom: spacing.get('md'),
+    marginBottom: spacing('md'),
   },
   bottomSpacing: {
-    height: spacing.get('xl'),
+    height: spacing('xl'),
   },
 });
 

@@ -1,6 +1,6 @@
 import { BackHandler, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
 import React, { useCallback, useLayoutEffect } from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createBottomTabNavigator, BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { MainTabParamList } from '../@types/navigation';
 import { useFocusEffect, getFocusedRouteNameFromRoute, useNavigation, useRoute } from '@react-navigation/native';
 
@@ -21,15 +21,15 @@ import { useTheme } from '../theme';
 const Tabs = createBottomTabNavigator<MainTabParamList>();
 
 // Custom Tab Bar Component
-const CustomTabBar: React.FC<any> = ({ state, descriptors, navigation }) => {
+const CustomTabBar: React.FC<BottomTabBarProps> = ({ state, descriptors, navigation }) => {
   const { colors } = useTheme();
   
   const currentRoute = state.routes[state.index];
-  const parentRouteName = currentRoute.name; // e.g., 'HomeStack', 'ShortsStack'
+  const parentRouteName = currentRoute.name; // e.g., 'Home', 'Shorts'
   const childRouteName = getFocusedRouteNameFromRoute(currentRoute);
   
   // Define parent stacks that should ALWAYS hide the tab bar for an immersive experience.
-  const immersiveStacks = ['ShortsStack', 'UploadStack', 'LibraryStack', 'ProfileStack'];
+  const immersiveStacks = ['Shorts', 'Upload', 'Library', 'Profile'];
 
   // Define child screens within other stacks that should hide the tab bar.
   const screensWithoutTabBar = [
@@ -73,17 +73,25 @@ const CustomTabBar: React.FC<any> = ({ state, descriptors, navigation }) => {
             });
           };
 
-          // Get icon for each tab from NAVIGATION_ITEMS constant
+          // Get icon for each tab from NAVIGATION_ITEMS constant with fallback
           const iconName = navItem?.icon || ICONS.HOME;
 
+          // Ensure we never pass undefined to Icon component
+          if (!iconName) {
+            console.warn(`Icon name is undefined for route: ${route.name}, using fallback icon`);
+          }
+
           const iconColor = isFocused ? NAVIGATION_CONFIG.activeTintColor : NAVIGATION_CONFIG.inactiveTintColor;
+
+          // Double-check we have a valid icon name before passing to Icon component
+          const finalIconName = (iconName as IconName) || ICONS.HOME;
 
           return (
             <View key={route.key} style={styles.tabItem}>
               <TouchableOpacity onPress={onPress} onLongPress={onLongPress}>
-                <Icon 
-                  name={iconName} 
-                  size={24} 
+                <Icon
+                  name={finalIconName}
+                  size={24}
                   color={iconColor}
                 />
               </TouchableOpacity>
@@ -127,8 +135,8 @@ const BottomTab = () => {
         }
 
         // If on any tab other than Home's root, navigate to Home.
-        if (currentTabRoute.name !== 'HomeStack') {
-          navigation.navigate('HomeStack' as never);
+        if (currentTabRoute.name !== 'Home') {
+          navigation.navigate('Home' as never);
           return true; // We've handled the back press
         }
 

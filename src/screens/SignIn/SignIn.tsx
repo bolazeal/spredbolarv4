@@ -54,7 +54,7 @@ const SignIn = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>SPRED STAR</Text>
+      <Text style={styles.title}>SPRED</Text>
       <Text style={styles.subtitle}>Welcome to Spred</Text>
       
       <TextInput

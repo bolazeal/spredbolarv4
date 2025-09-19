@@ -215,23 +215,22 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
             )}
           </View>
 
-          {/* Center Controls */}
-          <View style={styles.centerControls}>
+  
+          {/* Bottom Controls */}
+          <View style={styles.bottomControls}>
+            {/* Play/Pause Button */}
             <TouchableOpacity
-              style={styles.playPauseButton}
+              style={styles.smallPlayPauseButton}
               onPress={togglePlayPause}
               activeOpacity={0.7}
             >
               <Icon
                 name={isPlaying ? ICONS.PAUSE : ICONS.PLAY}
-                size={48}
+                size={16}
                 color={COLORS.text}
               />
             </TouchableOpacity>
-          </View>
 
-          {/* Bottom Controls */}
-          <View style={styles.bottomControls}>
             {/* Progress Bar */}
             <View style={styles.progressContainer}>
               <View style={styles.progressBar}>
@@ -257,7 +256,7 @@ export const VideoPlayer = React.forwardRef<any, VideoPlayerProps>(({
             >
               <Icon
                 name={isFullscreen ? ICONS.MINIMIZE : ICONS.MAXIMIZE}
-                size={20}
+                size={16}
                 color={COLORS.text}
               />
             </TouchableOpacity>
@@ -330,12 +329,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: SPACING.md,
   },
-  centerControls: {
-    position: 'absolute',
-    top: '50%',
-    left: '50%',
-    transform: [{ translateX: -32 }, { translateY: -32 }],
-  },
   bottomControls: {
     position: 'absolute',
     bottom: 0,
@@ -343,19 +336,22 @@ const styles = StyleSheet.create({
     right: 0,
     padding: SPACING.md,
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
   controlButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     backgroundColor: COLORS.overlay,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  playPauseButton: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
+  smallPlayPauseButton: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
     backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',
@@ -365,12 +361,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.sm,
+    marginHorizontal: SPACING.sm,
   },
   timeText: {
     color: COLORS.text,
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '500',
-    minWidth: 80,
+    minWidth: 70,
   },
   touchToShowControls: {
     position: 'absolute',

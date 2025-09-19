@@ -10,12 +10,12 @@ import {
   Share,
   Alert,
 } from 'react-native';
-import { useTheme } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
 import { CustomText } from '../CustomText/CustomText';
-import { Icon } from '../Icon';
+import Icon from '../Icon/Icon';
 import { ICONS } from '../../constants/icons';
 import { SocialInteraction } from '../SocialInteraction/SocialInteraction';
-import { LazyImage } from '../LazyImage/LazyImage';
+import LazyImage from '../LazyImage/LazyImage';
 import { LiveRating } from '../LiveRating/LiveRating';
 
 interface UserProfile {
@@ -240,7 +240,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({
       activeOpacity={0.8}
     >
       <LazyImage
-        source={{ uri: item.thumbnail }}
+        source={{ uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image' }}
         style={styles.contentThumbnail}
         resizeMode="cover"
       />
@@ -291,7 +291,7 @@ export const UserProfile: React.FC<UserProfileProps> = ({
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Cover Image */}
         <ImageBackground
-          source={{ uri: user.coverImage }}
+          source={user.coverImage ? { uri: user.coverImage } : require('../../../assets/logo.png')}
           style={styles.coverImage}
           imageStyle={styles.coverImageStyle}
         >

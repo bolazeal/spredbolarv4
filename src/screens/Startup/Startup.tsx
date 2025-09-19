@@ -15,7 +15,7 @@ const Startup = () => {
         color: '#F45303',
         marginBottom: 20,
       }}>
-        SPRED STAR
+        SPRED
       </Text>
       <ActivityIndicator size="large" color="#F45303" />
       <Text style={{

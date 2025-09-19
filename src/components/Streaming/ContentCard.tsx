@@ -33,7 +33,7 @@ export const ContentCard: React.FC<ContentCardProps> = ({
           <View style={[styles.imageContainer, { height: height * 0.6 }]}>
             {imageUrl ? (
               <Image
-                source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl}
+                source={imageUrl ? (typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl) : require('../../../assets/logo.png')}
                 style={styles.image}
                 resizeMode="cover"
               />

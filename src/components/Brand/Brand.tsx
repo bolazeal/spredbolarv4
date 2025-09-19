@@ -31,7 +31,7 @@ const Brand = ({ height, width }: Props) => {
           fontWeight: 'bold' 
         }}
       >
-        SPRED STAR
+        SPRED
       </CustomText>
     </View>
   );

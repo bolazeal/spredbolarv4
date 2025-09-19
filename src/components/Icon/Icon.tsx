@@ -1,6 +1,6 @@
 import React from 'react';
 import MaterialIcon from 'react-native-vector-icons/MaterialIcons';
-import { useTheme } from '../../theme';
+import { useTheme } from '../../theme/ThemeContext';
 import { IconName } from '../../constants/icons';
 
 interface IconProps {
@@ -10,11 +10,11 @@ interface IconProps {
   style?: any;
 }
 
-export const Icon: React.FC<IconProps> = ({ 
-  name, 
-  size = 24, 
-  color, 
-  style 
+const Icon: React.FC<IconProps> = ({
+  name,
+  size = 24,
+  color,
+  style
 }) => {
   const { colors } = useTheme();
   
@@ -45,3 +45,6 @@ export const Icon: React.FC<IconProps> = ({
     />
   );
 };
+
+export default Icon;
+export { Icon };

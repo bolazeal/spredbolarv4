@@ -49,9 +49,10 @@ const SpredProfile = () => {
   };
 
   const navigateToSpredWallet = () => {
-    navigation.navigate('SpredWallet');
+    navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'SpredWallet' } });
   };
 
+  
   const renderIcons = () => {
     return (
       <View
@@ -65,7 +66,7 @@ const SpredProfile = () => {
         {images.map(image => (
           <Image
             key={image.id}
-            source={image.photo}
+            source={image.photo || require('../../../assets/logo.png')}
             style={{ marginRight: 10 }}
           />
         ))}
@@ -79,7 +80,7 @@ const SpredProfile = () => {
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Image
             style={{ marginRight: 10, marginLeft: 18 }}
-            source={iconSource}
+            source={iconSource || require('../../../assets/logo.png')}
           />
           <CustomText fontWeight="600" fontSize={14}>
             {label}
@@ -144,7 +145,10 @@ const SpredProfile = () => {
           label="Spred Wallet"
           onPress={navigateToSpredWallet}
         />
-      </View>
+        <View
+          style={{ height: 1, backgroundColor: '#9D9D9D', marginVertical: 10 }}
+        />
+        </View>
     );
   };
 

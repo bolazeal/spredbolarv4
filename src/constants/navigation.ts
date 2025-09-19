@@ -21,7 +21,7 @@ export const NAVIGATION_ITEMS: NavigationItem[] = [
   {
     name: 'ShortsStack',
     component: null, // Will be imported in the navigator
-    icon: ICONS.PLAY,
+    icon: ICONS.SHORTS,
     label: 'SHORTS',
     stackName: 'ShortsStackNavigator',
   },

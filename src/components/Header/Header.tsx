@@ -49,7 +49,7 @@ const Header: React.FC<HeaderProps> = ({
               resizeMode="contain"
             />
             <CustomText style={[fontStyles.h3, styles.logoText]}>
-              SPRED STAR
+              SPRED
             </CustomText>
           </View>
 
@@ -80,7 +80,9 @@ const Header: React.FC<HeaderProps> = ({
           >
             {userInfo?.profileImage ? (
               <Image
-                source={{ uri: userInfo.profileImage }}
+                source={{
+                uri: userInfo.profileImage || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+              }}
                 style={styles.profileImage}
               />
             ) : (

@@ -14,7 +14,6 @@ import { Icon } from '../../components/Icon/Icon';
 import { ICONS } from '../../constants/icons';
 import VideoThumbnail from '../../components/VideoThumbnail/VideoThumbnail';
 import LiveStreamService from '../../services/LiveStreamService';
-import BottomNavigation from '../../components/BottomNavigation/BottomNavigation';
 
 interface LiveStream {
   id: string;
@@ -58,7 +57,9 @@ const Live = ({ navigation }: any) => {
       onPress={() => navigation.navigate('LivePlayer', { stream: item })}
     >
       <VideoThumbnail
-        source={{ uri: item.thumbnail }}
+        source={{
+        uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+      }}
         style={styles.thumbnail}
         showPlayButton={false}
       />
@@ -173,8 +174,7 @@ const Live = ({ navigation }: any) => {
         </View>
       </Modal>
 
-      <BottomNavigation />
-    </View>
+      </View>
   );
 };
 

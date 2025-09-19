@@ -1,1 +1,1 @@
-export { Homepage } from './Streaming/Homepage';
+export { Homepage } from './Homepage';

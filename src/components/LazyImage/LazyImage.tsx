@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { View, Image, ActivityIndicator, StyleSheet } from 'react-native';
 import CacheService from '../../services/CacheService';
+import { Colors } from '../../theme/Variables';
 
 interface LazyImageProps {
   source: { uri: string };
   style?: any;
   placeholder?: React.ReactNode;
+  resizeMode?: string;
 }
 
-const LazyImage: React.FC<LazyImageProps> = ({ source, style, placeholder }) => {
+const LazyImage: React.FC<LazyImageProps> = ({ source, style, placeholder, resizeMode }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [cachedUri, setCachedUri] = useState<string | null>(null);
@@ -38,7 +40,7 @@ const LazyImage: React.FC<LazyImageProps> = ({ source, style, placeholder }) => 
   if (loading) {
     return (
       <View style={[styles.container, style]}>
-        {placeholder || <ActivityIndicator size="small" color="#F45303" />}
+        {placeholder || <ActivityIndicator size="small" color={Colors.primary500} />}
       </View>
     );
   }
@@ -53,10 +55,12 @@ const LazyImage: React.FC<LazyImageProps> = ({ source, style, placeholder }) => 
 
   return (
     <Image
-      source={{ uri: cachedUri }}
+      source={{
+        uri: cachedUri || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+      }}
       style={style}
       onError={() => setError(true)}
-      resizeMode="cover"
+      resizeMode={resizeMode || "cover"}
     />
   );
 };

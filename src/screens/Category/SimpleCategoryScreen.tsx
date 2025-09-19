@@ -1,369 +1,234 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
+  Text,
   StyleSheet,
   ScrollView,
   SafeAreaView,
-  Image,
   TouchableOpacity,
-  Text,
+  Image,
+  RefreshControl,
   Dimensions,
-  StatusBar,
-  ImageSourcePropType,
 } from 'react-native';
-import { useTheme } from '../../../theme/ThemeContext';
-import { Spacing } from '../../../theme/Variables';
-import { AppHeader } from '../../../components/Streaming/AppHeader';
-import { CategorySection } from '../../../components/Streaming/CategorySection';
-import { Icon } from '../../../components/Icon/Icon';
-import { ICONS } from '../../../constants/icons';
+import { useNavigation } from '@react-navigation/native';
+import Icon from 'react-native-vector-icons/MaterialIcons';
+import { useTheme } from '../../theme/ThemeContext';
+import { Spacing } from '../../theme/Variables';
+import LiveStreamManager from '../../services/LiveStreamManager';
+
+const { width: screenWidth } = Dimensions.get('window');
 
 interface ContentItem {
   id: string;
   title: string;
-  genre?: string;
-  imageUrl?: ImageSourcePropType;
-  rating?: number;
+  imageUrl: any;
   duration?: string;
   isLive?: boolean;
-  isShort?: boolean;
 }
 
 interface SimpleCategoryScreenProps {
-  navigation: any;
-  route: any;
+  route: {
+    params: {
+      category: string;
+    };
+  };
 }
 
 // Mock data for different categories
-const categoryData = {
-  ORIGINALS: {
-    title: 'SPRED ORIGINALS',
-    icon: ICONS.STAR,
-    color: '#F45303',
-    description: 'Exclusive original content from SPRED creators',
-    subcategories: ['All', 'Drama', 'Comedy', 'Action', 'Romance'],
-    sections: [
-      {
-        title: 'POPULAR ORIGINALS',
-        data: [
-          { id: '1', title: 'The Chronicles of Naija', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '2', title: 'Lagos Nights', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '3', title: 'African Dreams', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '4', title: 'Cultural Heritage', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      },
-      {
-        title: 'NEW RELEASES',
-        data: [
-          { id: '5', title: 'Modern Love', imageUrl: require('../../../../assets/posters/Muna_(film)_poster.jpg') },
-          { id: '6', title: 'City Lights', imageUrl: require('../../../../assets/posters/Dear-Affy-Poster-1.jpeg') },
-          { id: '7', title: 'Breaking Free', imageUrl: require('../../../../assets/posters/Last-Flight-to-Abuja-poster.jpg') },
-          { id: '8', title: 'The Journey', imageUrl: require('../../../../assets/posters/MV5BNDdmMDA2MTAtNmI2OS00YWY5LThlMjAtNjUzNTVmYWRmNzBkXkEyXkFqcGdeQXVyNjUyMTg2ODg@._V1_.jpg') },
-        ]
-      }
-    ]
-  },
-  SKITS: {
-    title: 'COMEDY SKITS',
-    icon: ICONS.MOOD,
-    color: '#FF9800',
-    description: 'Hilarious comedy skits and shorts',
-    subcategories: ['All', 'Popular', 'Trending', 'New', 'Top Rated'],
-    sections: [
-      {
-        title: 'TRENDING SKITS',
-        data: [
-          { id: '9', title: 'Mark Angel Comedy', imageUrl: require('../../../../assets/posters/PHOTO-2020-03-13-19-50-314.jpg') },
-          { id: '10', title: 'Taooma', imageUrl: require('../../../../assets/posters/October1_movie_poster.jpg') },
-          { id: '11', title: 'Mr Macaroni', imageUrl: require('../../../../assets/posters/30-Days-in-Atlanta1.jpg') },
-          { id: '12', title: 'Broda Shaggi', imageUrl: require('../../../../assets/posters/Broken-Rainbow-Poster.jpg') },
-        ]
-      },
-      {
-        title: 'VIRAL COMEDY',
-        data: [
-          { id: '13', title: 'Basketmouth Special', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '14', title: 'Aki and Pawpaw', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '15', title: 'Comedy Central', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '16', title: 'Laugh Out Loud', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      }
-    ]
-  },
-  SERIES: {
-    title: 'TV SERIES',
-    icon: ICONS.LIVE_TV,
-    color: '#9C27B0',
-    description: 'Binge-worthy series and shows',
-    subcategories: ['All', 'Drama', 'Comedy', 'Action', 'Reality'],
-    sections: [
-      {
-        title: 'TOP RATED SERIES',
-        data: [
-          { id: '17', title: 'The Johnsons', imageUrl: require('../../../../assets/posters/Muna_(film)_poster.jpg') },
-          { id: '18', title: 'Tinsel', imageUrl: require('../../../../assets/posters/Dear-Affy-Poster-1.jpeg') },
-          { id: '19', title: 'Hush', imageUrl: require('../../../../assets/posters/Last-Flight-to-Abuja-poster.jpg') },
-          { id: '20', title: 'Gidi Up', imageUrl: require('../../../../assets/posters/MV5BNDdmMDA2MTAtNmI2OS00YWY5LThlMjAtNjUzNTVmYWRmNzBkXkEyXkFqcGdeQXVyNjUyMTg2ODg@._V1_.jpg') },
-        ]
-      },
-      {
-        title: 'NEW EPISODES',
-        data: [
-          { id: '21', title: 'Africa Magic', imageUrl: require('../../../../assets/posters/PHOTO-2020-03-13-19-50-314.jpg') },
-          { id: '22', title: 'Studio Extra', imageUrl: require('../../../../assets/posters/October1_movie_poster.jpg') },
-          { id: '23', title: 'Super Story', imageUrl: require('../../../../assets/posters/30-Days-in-Atlanta1.jpg') },
-          { id: '24', title: 'Papa Ajasco', imageUrl: require('../../../../assets/posters/Broken-Rainbow-Poster.jpg') },
-        ]
-      }
-    ]
-  },
-  MOVIES: {
-    title: 'MOVIES',
-    icon: ICONS.PLAY_CIRCLE_FILLED,
-    color: '#2196F3',
-    description: 'Feature films and cinematic experiences',
-    subcategories: ['All', 'Action', 'Drama', 'Comedy', 'Romance', 'Horror'],
-    sections: [
-      {
-        title: 'TOP MOVIES',
-        data: [
-          { id: '25', title: 'The Figurine', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '26', title: 'Half of a Yellow Sun', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '27', title: 'October 1', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '28', title: 'The CEO', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      },
-      {
-        title: 'NEW RELEASES',
-        data: [
-          { id: '29', title: 'Chief Daddy', imageUrl: require('../../../../assets/posters/Muna_(film)_poster.jpg') },
-          { id: '30', title: 'The Bling Lagosians', imageUrl: require('../../../../assets/posters/Dear-Affy-Poster-1.jpeg') },
-          { id: '31', title: 'Your Excellency', imageUrl: require('../../../../assets/posters/Last-Flight-to-Abuja-poster.jpg') },
-          { id: '32', title: 'Living in Bondage', imageUrl: require('../../../../assets/posters/MV5BNDdmMDA2MTAtNmI2OS00YWY5LThlMjAtNjUzNTVmYWRmNzBkXkEyXkFqcGdeQXVyNjUyMTg2ODg@._V1_.jpg') },
-        ]
-      }
-    ]
-  },
-  LIVE: {
-    title: 'LIVE STREAMS',
-    icon: ICONS.LIVE_TV,
-    color: '#F44336',
-    description: 'Live events and streaming content',
-    subcategories: ['All', 'Sports', 'Music', 'Events', 'News'],
-    sections: [
-      {
-        title: 'NOW LIVE',
-        data: [
-          { id: '33', title: 'Lagos Fashion Week', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '34', title: 'AFCON Live', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '35', title: 'Music Concert', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '36', title: 'Comedy Special', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      },
-      {
-        title: 'UPCOMING LIVE',
-        data: [
-          { id: '37', title: 'Award Show', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '38', title: 'Football Match', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '39', title: 'Live Podcast', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '40', title: 'Theater Performance', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      }
-    ]
-  },
-  SPORTS: {
-    title: 'SPORTS',
-    icon: ICONS.SPORTS,
-    color: '#4CAF50',
-    description: 'Sports events and highlights',
-    subcategories: ['All', 'Football', 'Basketball', 'Tennis', 'Other'],
-    sections: [
-      {
-        title: 'LIVE SPORTS',
-        data: [
-          { id: '41', title: 'Football Match', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '42', title: 'Basketball Game', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '43', title: 'Tennis Tournament', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '44', title: 'Athletics', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      },
-      {
-        title: 'SPORTS HIGHLIGHTS',
-        data: [
-          { id: '45', title: 'Match Highlights', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '46', title: 'Best Goals', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '47', title: 'Player Interviews', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '48', title: 'Sports News', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      }
-    ]
-  },
-  NEWS: {
-    title: 'NEWS',
-    icon: ICONS.INFO,
-    color: '#607D8B',
-    description: 'Latest news and updates',
-    subcategories: ['All', 'Politics', 'Business', 'Entertainment', 'Sports'],
-    sections: [
-      {
-        title: 'BREAKING NEWS',
-        data: [
-          { id: '49', title: 'Headline News', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '50', title: 'Politics Update', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '51', title: 'Business News', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '52', title: 'Entertainment News', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      },
-      {
-        title: 'NEWS ANALYSIS',
-        data: [
-          { id: '53', title: 'Expert Analysis', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '54', title: 'Market Update', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '55', title: 'Technology News', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '56', title: 'World News', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      }
-    ]
-  },
-  MUSIC: {
-    title: 'MUSIC',
-    icon: ICONS.MUSIC_NOTE,
-    color: '#9C27B0',
-    description: 'Music videos and concerts',
-    subcategories: ['All', 'Afrobeats', 'Hip Hop', 'Gospel', 'Traditional'],
-    sections: [
-      {
-        title: 'TRENDING MUSIC',
-        data: [
-          { id: '57', title: 'Latest Hits', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '58', title: 'Music Videos', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '59', title: 'Live Performances', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '60', title: 'Concerts', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      },
-      {
-        title: 'MUSIC PLAYLISTS',
-        data: [
-          { id: '61', title: 'Afrobeats Mix', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '62', title: 'Throwback Hits', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '63', title: 'Gospel Music', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '64', title: 'Hip Hop Collection', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      }
-    ]
-  },
-  DRAMA: {
-    title: 'DRAMA',
-    icon: ICONS.FILM,
-    color: '#E91E63',
-    description: 'Dramatic series and movies',
-    subcategories: ['All', 'Romance', 'Family', 'Thriller', 'Historical'],
-    sections: [
-      {
-        title: 'POPULAR DRAMA',
-        data: [
-          { id: '65', title: 'Romantic Stories', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '66', title: 'Family Dramas', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '67', title: 'Thriller Series', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '68', title: 'Historical Dramas', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      },
-      {
-        title: 'DRAMA SERIES',
-        data: [
-          { id: '69', title: 'Love Stories', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '70', title: 'Family Sagas', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '71', title: 'Suspense Dramas', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '72', title: 'Period Dramas', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      }
-    ]
-  },
-  DOCUMENTARY: {
-    title: 'DOCUMENTARIES',
-    icon: ICONS.INFO,
-    color: '#4CAF50',
-    description: 'Educational and informative documentaries',
-    subcategories: ['All', 'Nature', 'History', 'Science', 'Biography'],
-    sections: [
-      {
-        title: 'FEATURED DOCUMENTARIES',
-        data: [
-          { id: '73', title: 'Wildlife Stories', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '74', title: 'Historical Events', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '75', title: 'Science Discoveries', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '76', title: 'Biographies', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      },
-      {
-        title: 'DOCUMENTARY SERIES',
-        data: [
-          { id: '77', title: 'Nature Series', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '78', title: 'History Channel', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '79', title: 'Science Documentaries', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '80', title: 'True Stories', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      }
-    ]
-  },
-  KIDS: {
-    title: 'KIDS',
-    icon: ICONS.CHILD_CARE,
-    color: '#00BCD4',
-    description: 'Children\'s content and cartoons',
-    subcategories: ['All', 'Cartoons', 'Educational', 'Animation', 'Music'],
-    sections: [
-      {
-        title: 'POPULAR KIDS CONTENT',
-        data: [
-          { id: '81', title: 'Cartoon Series', imageUrl: require('../../../../assets/actors-hero/Linda-Osifo.png') },
-          { id: '82', title: 'Educational Shows', imageUrl: require('../../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp') },
-          { id: '83', title: 'Kids Movies', imageUrl: require('../../../../assets/actors-hero/Ramsey-Nouah.jpg') },
-          { id: '84', title: 'Children\'s Music', imageUrl: require('../../../../assets/actors-hero/AY-Comedian.jpg') },
-        ]
-      },
-      {
-        title: 'LEARNING FOR KIDS',
-        data: [
-          { id: '85', title: 'ABC Learning', imageUrl: require('../../../../assets/posters/Arbitration2-723x1024.jpg') },
-          { id: '86', title: 'Numbers & Math', imageUrl: require('../../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg') },
-          { id: '87', title: 'Science for Kids', imageUrl: require('../../../../assets/posters/Stalker-Nollywood-Movie.jpg') },
-          { id: '88', title: 'Language Learning', imageUrl: require('../../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg') },
-        ]
-      }
-    ]
-  }
+const mockContent: Record<string, ContentItem[]> = {
+  ORIGINALS: [
+    { id: '1', title: 'The Chronicles of Naija', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '2h 15m' },
+    { id: '2', title: 'Lagos Nights', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '1h 45m' },
+    { id: '3', title: 'African Dreams', imageUrl: require('../../../assets/posters/Stalker-Nollywood-Movie.jpg'), duration: '2h 30m' },
+    { id: '4', title: 'Cultural Heritage', imageUrl: require('../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg'), duration: '1h 55m' },
+    { id: '5', title: 'Modern Love', imageUrl: require('../../../assets/posters/Muna_(film)_poster.jpg'), duration: '2h 5m' },
+    { id: '6', title: 'City Lights', imageUrl: require('../../../assets/posters/Last-Flight-to-Abuja-poster.jpg'), duration: '1h 40m' },
+  ],
+  MOVIES: [
+    { id: '7', title: 'The Figurine', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '2h 20m' },
+    { id: '8', title: 'Half of a Yellow Sun', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '2h 45m' },
+    { id: '9', title: 'October 1', imageUrl: require('../../../assets/posters/Stalker-Nollywood-Movie.jpg'), duration: '2h 10m' },
+    { id: '10', title: 'The CEO', imageUrl: require('../../../assets/posters/dbc799ca49f393711afc77866fcbfe37.jpg'), duration: '1h 50m' },
+    { id: '11', title: 'Chief Daddy', imageUrl: require('../../../assets/posters/Muna_(film)_poster.jpg'), duration: '2h 15m' },
+    { id: '12', title: 'The Bling Lagosians', imageUrl: require('../../../assets/posters/Dear-Affy-Poster-1.jpeg'), duration: '1h 55m' },
+  ],
+  SERIES: [
+    { id: '13', title: 'The Johnsons', imageUrl: require('../../../assets/posters/Muna_(film)_poster.jpg'), duration: '30m' },
+    { id: '14', title: 'Tinsel', imageUrl: require('../../../assets/posters/Dear-Affy-Poster-1.jpeg'), duration: '25m' },
+    { id: '15', title: 'Hush', imageUrl: require('../../../assets/posters/Last-Flight-to-Abuja-poster.jpg'), duration: '45m' },
+    { id: '16', title: 'Gidi Up', imageUrl: require('../../../assets/posters/MV5BNDdmMDA2MTAtNmI2OS00YWY5LThlMjAtNjUzNTVmYWRmNzBkXkEyXkFqcGdeQXVyNjUyMTg2ODg@._V1_.jpg'), duration: '35m' },
+    { id: '17', title: 'Africa Magic', imageUrl: require('../../../assets/posters/PHOTO-2020-03-13-19-50-314.jpg'), duration: '40m' },
+    { id: '18', title: 'Studio Extra', imageUrl: require('../../../assets/posters/October1_movie_poster.jpg'), duration: '30m' },
+  ],
+  LIVE: [], // This will be populated by LiveStreamManager
+  SHORTS: [
+    { id: '25', title: 'Basketmouth Comedy', imageUrl: require('../../../assets/shorts/63ed2a63dfce1b373d4fbbfa_basketmouth-MkDDi.jpeg'), duration: '1m' },
+    { id: '26', title: 'Mummy Wa Skit', imageUrl: require('../../../assets/shorts/Mummy-Wa-KOKO-TV-NG-1.webp'), duration: '45s' },
+    { id: '27', title: 'Kemi Ikuseedun', imageUrl: require('../../../assets/shorts/Kemi-Ikuseedun-Mummy-Wa-KOKO-TV-Nigeria-4.webp'), duration: '1m' },
+    { id: '28', title: 'Viral Video', imageUrl: require('../../../assets/shorts/67377314_695578200863923_5044956055596808122_n-1.jpg'), duration: '30s' },
+    { id: '29', title: 'Trending Clip', imageUrl: require('../../../assets/shorts/6112023112858_611202391834_729bfbcf844c423ebe3af483a71aba29.jpeg'), duration: '50s' },
+    { id: '30', title: 'Mobile Upload', imageUrl: require('../../../assets/shorts/IMG_5249.jpg'), duration: '40s' },
+  ],
+  SPORTS: [
+    { id: '31', title: 'Football Match', imageUrl: require('../../../assets/actors-hero/Linda-Osifo.png'), duration: '90m' },
+    { id: '32', title: 'Basketball Game', imageUrl: require('../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp'), duration: '120m' },
+    { id: '33', title: 'Tennis Tournament', imageUrl: require('../../../assets/actors-hero/Ramsey-Nouah.jpg'), duration: '180m' },
+    { id: '34', title: 'Athletics', imageUrl: require('../../../assets/actors-hero/AY-Comedian.jpg'), duration: '150m' },
+    { id: '35', title: 'Match Highlights', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '15m' },
+    { id: '36', title: 'Best Goals', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '10m' },
+  ],
+  NEWS: [
+    { id: '37', title: 'Headline News', imageUrl: require('../../../assets/actors-hero/Linda-Osifo.png'), duration: '15m' },
+    { id: '38', title: 'Politics Update', imageUrl: require('../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp'), duration: '20m' },
+    { id: '39', title: 'Business News', imageUrl: require('../../../assets/actors-hero/Ramsey-Nouah.jpg'), duration: '25m' },
+    { id: '40', title: 'Entertainment News', imageUrl: require('../../../assets/actors-hero/AY-Comedian.jpg'), duration: '15m' },
+    { id: '41', title: 'Expert Analysis', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '30m' },
+    { id: '42', title: 'Market Update', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '20m' },
+  ],
+  MUSIC: [
+    { id: '43', title: 'Latest Hits', imageUrl: require('../../../assets/actors-hero/Linda-Osifo.png'), duration: '4m' },
+    { id: '44', title: 'Music Videos', imageUrl: require('../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp'), duration: '5m' },
+    { id: '45', title: 'Live Performances', imageUrl: require('../../../assets/actors-hero/Ramsey-Nouah.jpg'), duration: '6m' },
+    { id: '46', title: 'Concerts', imageUrl: require('../../../assets/actors-hero/AY-Comedian.jpg'), duration: '10m' },
+    { id: '47', title: 'Afrobeats Mix', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '60m' },
+    { id: '48', title: 'Throwback Hits', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '45m' },
+  ],
+  DRAMA: [
+    { id: '49', title: 'Romantic Stories', imageUrl: require('../../../assets/actors-hero/Linda-Osifo.png'), duration: '2h 15m' },
+    { id: '50', title: 'Family Dramas', imageUrl: require('../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp'), duration: '2h 30m' },
+    { id: '51', title: 'Thriller Series', imageUrl: require('../../../assets/actors-hero/Ramsey-Nouah.jpg'), duration: '1h 45m' },
+    { id: '52', title: 'Historical Dramas', imageUrl: require('../../../assets/actors-hero/AY-Comedian.jpg'), duration: '2h 20m' },
+    { id: '53', title: 'Love Stories', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '1h 55m' },
+    { id: '54', title: 'Family Sagas', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '2h 10m' },
+  ],
+  DOCUMENTARY: [
+    { id: '55', title: 'Wildlife Stories', imageUrl: require('../../../assets/actors-hero/Linda-Osifo.png'), duration: '1h 30m' },
+    { id: '56', title: 'Historical Events', imageUrl: require('../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp'), duration: '2h' },
+    { id: '57', title: 'Science Discoveries', imageUrl: require('../../../assets/actors-hero/Ramsey-Nouah.jpg'), duration: '1h 45m' },
+    { id: '58', title: 'Biographies', imageUrl: require('../../../assets/actors-hero/AY-Comedian.jpg'), duration: '1h 20m' },
+    { id: '59', title: 'Nature Series', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '55m' },
+    { id: '60', title: 'History Channel', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '45m' },
+  ],
+  KIDS: [
+    { id: '61', title: 'Cartoon Series', imageUrl: require('../../../assets/actors-hero/Linda-Osifo.png'), duration: '25m' },
+    { id: '62', title: 'Educational Shows', imageUrl: require('../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp'), duration: '20m' },
+    { id: '63', title: 'Kids Movies', imageUrl: require('../../../assets/actors-hero/Ramsey-Nouah.jpg'), duration: '1h 30m' },
+    { id: '64', title: 'Children\'s Music', imageUrl: require('../../../assets/actors-hero/AY-Comedian.jpg'), duration: '3m' },
+    { id: '65', title: 'ABC Learning', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '15m' },
+    { id: '66', title: 'Numbers & Math', imageUrl: require('../../../assets/posters/GRUDGE-OFFICIAL-724x1024.jpg'), duration: '20m' },
+  ],
+  RELIGION: [
+    { id: '67', title: 'Sunday Service', imageUrl: require('../../../assets/actors-hero/Linda-Osifo.png'), duration: '2h' },
+    { id: '68', title: 'Islamic Lectures', imageUrl: require('../../../assets/actors-hero/Deyemi-Okanlawon-Net-Worth-And-Biography.webp'), duration: '1h 30m' },
+    { id: '69', title: 'Gospel Music', imageUrl: require('../../../assets/actors-hero/Ramsey-Nouah.jpg'), duration: '5m' },
+    { id: '70', title: 'Inspirational Talks', imageUrl: require('../../../assets/actors-hero/AY-Comedian.jpg'), duration: '30m' },
+    { id: '71', title: 'Bible Stories', imageUrl: require('../../../assets/posters/Arbitration2-723x1024.jpg'), duration: '45m' },
+    { id: '72', title: 'Prayer Meetings', imageUrl: require('../../../assets/posters/Stalker-Nollywood-Movie.jpg'), duration: '1h' },
+  ],
 };
 
-export const SimpleCategoryScreen: React.FC<SimpleCategoryScreenProps> = ({
-  navigation,
-  route,
-}) => {
+const SimpleCategoryScreen: React.FC<SimpleCategoryScreenProps> = ({ route }) => {
+  const navigation = useNavigation();
   const { colors } = useTheme();
-  const scrollViewRef = useRef<ScrollView>(null);
-  const { width: screenWidth } = Dimensions.get('window');
+  const [refreshing, setRefreshing] = useState(false);
+  const [liveStreams, setLiveStreams] = useState<any[]>([]);
 
   const { category } = route.params;
-  const categoryInfo = categoryData[category as keyof typeof categoryData];
+  const content = category === 'LIVE' ? liveStreams : mockContent[category] || [];
 
-  const [activeSubcategory, setActiveSubcategory] = useState('All');
+  // Initialize live stream manager for live content
+  useEffect(() => {
+    if (category === 'LIVE') {
+      const streamManager = LiveStreamManager.getInstance();
+      const streams = streamManager.getStreamsByCategory('LIVE');
+      setLiveStreams(streams);
+    }
+  }, [category]);
 
-  const handleSubcategoryChange = (subcategory: string) => {
-    setActiveSubcategory(subcategory);
+  const handleRefresh = () => {
+    setRefreshing(true);
+
+    // Refresh live streams if this is LIVE category
+    if (category === 'LIVE') {
+      const streamManager = LiveStreamManager.getInstance();
+      const streams = streamManager.getStreamsByCategory('LIVE');
+      setLiveStreams(streams);
+    }
+
+    setTimeout(() => setRefreshing(false), 2000);
   };
 
-  const handleContentPress = (id: string) => {
-    navigation.navigate('PlayVideos', { id });
+  const handleContentPress = (item: ContentItem) => {
+    console.log('Playing:', item.title);
+
+    // Handle live content differently
+    if (category === 'LIVE' && item.isLive) {
+      navigation.navigate('EnhancedLivePlayer', {
+        stream: {
+          id: item.id,
+          title: item.title,
+          streamer: 'Live Streamer',
+          viewers: Math.floor(Math.random() * 5000) + 1000,
+          thumbnail: typeof item.imageUrl === 'string' ? item.imageUrl : '',
+          category: 'LIVE',
+          isLive: true,
+          startTime: new Date(),
+          chatEnabled: true,
+        }
+      });
+    } else {
+      // Navigate to regular video player
+      navigation.navigate('PlayVideos', {
+        item: {
+          _ID: item.id,
+          title: item.title,
+          thumbnailUrl: typeof item.imageUrl === 'string' ? item.imageUrl : undefined,
+          genre: category,
+          year: '2024',
+          description: `${item.title} - ${category} content`,
+        }
+      });
+    }
   };
 
-  if (!categoryInfo) {
+  const renderContentItem = (item: ContentItem) => (
+    <TouchableOpacity
+      key={item.id}
+      style={styles.contentItem}
+      onPress={() => handleContentPress(item)}
+    >
+      <Image
+        source={item.imageUrl || require('../../../assets/logo.png')}
+        style={styles.contentImage}
+        resizeMode="cover"
+      />
+      <View style={styles.contentOverlay}>
+        {item.isLive && (
+          <View style={styles.liveBadge}>
+            <Text style={styles.liveText}>LIVE</Text>
+          </View>
+        )}
+        <Text style={styles.durationText}>{item.duration}</Text>
+      </View>
+      <Text style={[styles.contentTitle, { color: colors.text }]} numberOfLines={2}>
+        {item.title}
+      </Text>
+    </TouchableOpacity>
+  );
+
+  if (!content.length) {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-        <View style={styles.errorContainer}>
-          <Text style={styles.errorText}>Category not found</Text>
-          <TouchableOpacity onPress={() => navigation.goBack()}>
-            <Text style={styles.backText}>Go Back</Text>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+            <Icon name="arrow-back" size={24} color="#FFFFFF" />
           </TouchableOpacity>
+          <Text style={styles.headerTitle}>Category Not Found</Text>
+        </View>
+        <View style={styles.errorContainer}>
+          <Text style={[styles.errorText, { color: colors.text }]}>
+            This category is not available
+          </Text>
         </View>
       </SafeAreaView>
     );
@@ -371,70 +236,28 @@ export const SimpleCategoryScreen: React.FC<SimpleCategoryScreenProps> = ({
 
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.background} />
-
-      {/* Header */}
-      <View style={[styles.header, { backgroundColor: categoryInfo.color }]}>
+      <View style={styles.header}>
         <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Icon name={ICONS.ARROW_LEFT} size={24} color="#FFFFFF" />
+          <Icon name="arrow-back" size={24} color="#FFFFFF" />
         </TouchableOpacity>
-        <View style={styles.headerContent}>
-          <View style={styles.categoryIcon}>
-            <Icon name={categoryInfo.icon as any} size={32} color="#FFFFFF" />
-          </View>
-          <View style={styles.categoryInfo}>
-            <Text style={styles.categoryTitle}>{categoryInfo.title}</Text>
-            <Text style={styles.categoryDescription}>{categoryInfo.description}</Text>
-          </View>
-        </View>
+        <Text style={styles.headerTitle}>{category}</Text>
       </View>
 
-      {/* Subcategory Tabs */}
       <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.subcategoryContainer}
-        contentContainerStyle={styles.subcategoryContent}
-      >
-        {categoryInfo.subcategories.map((subcategory) => (
-          <TouchableOpacity
-            key={subcategory}
-            style={[
-              styles.subcategoryTab,
-              activeSubcategory === subcategory && { backgroundColor: categoryInfo.color }
-            ]}
-            onPress={() => handleSubcategoryChange(subcategory)}
-          >
-            <Text style={[
-              styles.subcategoryText,
-              activeSubcategory === subcategory && { color: '#FFFFFF' }
-            ]}>
-              {subcategory}
-            </Text>
-          </TouchableOpacity>
-        ))}
-      </ScrollView>
-
-      {/* Main Content */}
-      <ScrollView
-        ref={scrollViewRef}
         style={styles.content}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.contentContainer}
-      >
-        {categoryInfo.sections.map((section, index) => (
-          <CategorySection
-            key={index}
-            title={section.title}
-            data={section.data}
-            onMorePress={() => {}}
-            onContentPress={handleContentPress}
-            icon={categoryInfo.icon}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            tintColor="#F45303"
+            colors={['#F45303']}
           />
-        ))}
-
-        {/* Add bottom spacing for safe area */}
-        <View style={styles.bottomSpacing} />
+        }
+      >
+        <View style={styles.contentGrid}>
+          {content.map(renderContentItem)}
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -445,85 +268,85 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    paddingTop: 50,
-    paddingBottom: 20,
-    paddingHorizontal: 20,
-  },
-  backButton: {
-    position: 'absolute',
-    top: 50,
-    left: 20,
-    zIndex: 10,
-  },
-  headerContent: {
     flexDirection: 'row',
     alignItems: 'center',
+    backgroundColor: '#F45303',
+    paddingTop: 50,
+    paddingBottom: 16,
+    paddingHorizontal: 16,
   },
-  categoryIcon: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-    justifyContent: 'center',
-    alignItems: 'center',
+  backButton: {
     marginRight: 16,
   },
-  categoryInfo: {
-    flex: 1,
-  },
-  categoryTitle: {
-    fontSize: 24,
+  headerTitle: {
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#FFFFFF',
-    marginBottom: 4,
-  },
-  categoryDescription: {
-    fontSize: 14,
-    color: 'rgba(255, 255, 255, 0.8)',
-    lineHeight: 20,
-  },
-  subcategoryContainer: {
-    backgroundColor: '#1a1a1a',
-    maxHeight: 50,
-  },
-  subcategoryContent: {
-    paddingHorizontal: Spacing.sm,
-    paddingVertical: Spacing.sm,
-  },
-  subcategoryTab: {
-    paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
-    borderRadius: 20,
-    marginRight: Spacing.sm,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  subcategoryText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: '#FFFFFF',
+    flex: 1,
+    textAlign: 'center',
   },
   content: {
     flex: 1,
     backgroundColor: '#1a1a1a',
   },
-  contentContainer: {
-    paddingBottom: Spacing.xl,
+  contentGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    padding: 8,
   },
-  bottomSpacing: {
-    height: Spacing.xxl,
+  contentItem: {
+    width: '50%',
+    padding: 8,
+  },
+  contentImage: {
+    width: '100%',
+    height: 120,
+    borderRadius: 8,
+  },
+  contentOverlay: {
+    position: 'absolute',
+    top: 12,
+    right: 12,
+    left: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+  },
+  liveBadge: {
+    backgroundColor: '#F44336',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  liveText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: 'bold',
+  },
+  durationText: {
+    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    color: '#FFFFFF',
+    fontSize: 10,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  contentTitle: {
+    fontSize: 12,
+    fontWeight: '500',
+    marginTop: 8,
+    lineHeight: 16,
   },
   errorContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#1a1a1a',
   },
   errorText: {
-    fontSize: 18,
-    color: '#FFFFFF',
-    marginBottom: 20,
-  },
-  backText: {
     fontSize: 16,
-    color: '#F45303',
+    textAlign: 'center',
   },
 });
+
+export default SimpleCategoryScreen;

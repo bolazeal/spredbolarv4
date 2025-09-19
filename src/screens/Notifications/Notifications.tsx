@@ -7,8 +7,9 @@ import {
   StatusBar,
   Alert,
   RefreshControl,
+  BackHandler,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import CustomText from '../../components/CustomText/CustomText';
 import { Icon } from '../../components/Icon';
 import { ICONS } from '../../constants/icons';
@@ -36,6 +37,19 @@ const Notifications = () => {
     loadNotifications();
     generateMockNotifications();
   }, []);
+
+  // Handle hardware back button
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        navigation.goBack();
+        return true; // Prevent default back behavior
+      };
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+    }, [navigation])
+  );
 
   const loadNotifications = async () => {
     try {

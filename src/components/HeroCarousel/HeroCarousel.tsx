@@ -76,7 +76,9 @@ const HeroItem: React.FC<{
     <Animated.View style={[styles.slide, scaleStyle]}>
       {backgroundImage ? (
         <ImageBackground
-          source={{ uri: backgroundImage }}
+          source={{
+          uri: backgroundImage || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+        }}
           style={styles.backgroundImage}
           resizeMode="cover"
         >

@@ -14,8 +14,8 @@ import { useNavigation } from '@react-navigation/native';
 import AppBar from '../../AppBar/AppBar';
 import HomeHeader from '../HomeHeader/HomeHeader';
 import axios from 'axios';
-import { api } from '../../../src/helpers/api/api';
-import { getDataJson, storeDataJson } from '../../../src/helpers/api/Asyncstorage';
+import { api } from '../../helpers/api/api';
+import { getDataJson, storeDataJson } from '../../helpers/api/Asyncstorage';
 
 const Homepage = ({ route }: { route: any }) => {
   const navigation = useNavigation();

@@ -313,7 +313,9 @@ const Search: React.FC<SearchProps> = ({
       activeOpacity={0.8}
     >
       <LazyImage
-        source={{ uri: item.thumbnailUrl }}
+        source={{
+                        uri: item.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                      }}
         style={[styles.searchItemImage, { backgroundColor: colors.cardBackground }]}
       />
       <View style={styles.searchItemInfo}>
@@ -388,7 +390,9 @@ const Search: React.FC<SearchProps> = ({
       activeOpacity={0.8}
     >
       <LazyImage
-        source={{ uri: item.thumbnailUrl }}
+        source={{
+                        uri: item.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                      }}
         style={[styles.trendingImage, { backgroundColor: colors.cardBackground }]}
       />
       <CustomText

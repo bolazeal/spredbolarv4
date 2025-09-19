@@ -1,6 +1,6 @@
 // Design System Utilities exports
 
-export * from './StyleUtils';
+export * from './utils';
 
 // Common utility exports
 export const {
@@ -8,8 +8,4 @@ export const {
   color,
   radius,
   shadow,
-  typography,
-  layout,
-  responsive,
-  animation,
-} = require('./StyleUtils').styleUtils;
+} = require('./utils').styleUtils;

@@ -105,7 +105,7 @@ const TransactionHistory: React.FC<TransactionHistoryProps> = ({
 
   const handleSeeAll = () => {
     // Navigate to full transaction history screen
-    navigation.navigate('SpredWallet');
+    navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'SpredWallet' } });
   };
 
   const formatAmount = (amount: number, type: 'expenditure' | 'revenue') => {

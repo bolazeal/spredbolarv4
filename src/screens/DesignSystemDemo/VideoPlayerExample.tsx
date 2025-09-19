@@ -200,16 +200,16 @@ const VideoPlayerExample: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: color.background.primary,
+    backgroundColor: color('background'),
   },
   videoCard: {
-    margin: spacing.get('lg'),
+    margin: spacing('lg'),
     padding: 0,
     overflow: 'hidden',
   },
   videoContainer: {
     aspectRatio: 16 / 9,
-    backgroundColor: color.background.secondary,
+    backgroundColor: color('gray100'),
   },
   videoPlaceholder: {
     flex: 1,
@@ -218,15 +218,15 @@ const styles = StyleSheet.create({
   },
   playIcon: {
     fontSize: 48,
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
   },
   controlsContainer: {
-    padding: spacing.get('lg'),
+    padding: spacing('lg'),
   },
   progressContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   timeText: {
     minWidth: 45,
@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   },
   progressBar: {
     flex: 1,
-    marginHorizontal: spacing.get('md'),
+    marginHorizontal: spacing('md'),
   },
   progressBarFill: {
     height: 6,
@@ -243,17 +243,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: spacing.get('lg'),
-    marginBottom: spacing.get('lg'),
+    gap: spacing('lg'),
+    marginBottom: spacing('lg'),
   },
   volumeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   volumeBar: {
     flex: 1,
-    marginHorizontal: spacing.get('md'),
+    marginHorizontal: spacing('md'),
   },
   volumeBarFill: {
     height: 4,
@@ -261,44 +261,44 @@ const styles = StyleSheet.create({
   qualityContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   qualityButtons: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
   },
   qualityButton: {
     minWidth: 60,
   },
   infoCard: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
   },
   description: {
-    marginVertical: spacing.get('md'),
-    color: color.text.secondary,
+    marginVertical: spacing('md'),
+    color: color('textSecondary'),
   },
   statsRow: {
     flexDirection: 'row',
-    marginBottom: spacing.get('md'),
-    gap: spacing.get('lg'),
+    marginBottom: spacing('md'),
+    gap: spacing('lg'),
   },
   statItem: {
     flex: 1,
   },
   tagsContainer: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
     flexWrap: 'wrap',
   },
   actionsCard: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
   },
   actionRow: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
-    marginBottom: spacing.get('lg'),
+    gap: spacing('sm'),
+    marginBottom: spacing('lg'),
   },
   actionButton: {
     flex: 1,
@@ -307,21 +307,21 @@ const styles = StyleSheet.create({
     width: '100%',
   },
   relatedCard: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
   },
   relatedVideos: {
-    gap: spacing.get('md'),
-    marginTop: spacing.get('md'),
+    gap: spacing('md'),
+    marginTop: spacing('md'),
   },
   relatedItem: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   relatedThumbnail: {
     width: 120,
     height: 80,
-    backgroundColor: color.background.secondary,
+    backgroundColor: color('gray100'),
     borderRadius: 8,
   },
   relatedInfo: {
@@ -329,13 +329,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   relatedTitle: {
-    marginBottom: spacing.get('xs'),
+    marginBottom: spacing('xs'),
   },
   relatedMeta: {
-    color: color.text.tertiary,
+    color: color('textMuted'),
   },
   bottomSpacing: {
-    height: spacing.get('xl'),
+    height: spacing('xl'),
   },
 });
 

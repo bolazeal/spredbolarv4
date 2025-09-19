@@ -544,7 +544,12 @@ const DownloadItems = ({ url }: { url: string }) => {
                 onPress={() => navigation.navigate('PlayVideos' as any, { item })}
               >
                 <View style={styles.recommendedThumbnail}>
-                  <Image source={{ uri: item.thumbnail }} style={styles.recommendedImage} />
+                  <Image
+                  source={{
+                    uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                  }}
+                  style={styles.recommendedImage}
+                />
                   <View style={styles.playOverlay}>
                     <Icon name={ICONS.PLAY} size={20} color="#FFFFFF" />
                   </View>

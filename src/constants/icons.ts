@@ -13,6 +13,7 @@ export const ICONS = {
   CHEVRON_DOWN: 'expand-more',
   CHEVRON_UP: 'expand-less', // Added for slide.jsx component
   EDIT: 'edit', // Added for Account screen
+  SHORTS: 'video-library', // Added for Shorts navigation
   
   // Media Controls
   PLAY: 'play-arrow',
@@ -21,7 +22,6 @@ export const ICONS = {
   SKIP_BACK: 'skip-previous',
   SKIP_FORWARD: 'skip-next',
   VOLUME: 'volume-up',
-  VOLUME_UP: 'volume-up',
   VOLUME_OFF: 'volume-off',
   SUBTITLES: 'subtitles',
   SUBTITLES_OFF: 'closed-caption-disabled',
@@ -171,63 +171,25 @@ export const ICONS = {
   ARROW_LEFT_CIRCLE: 'arrow-left-circle', // Standardized back button icon
   ATTACH_FILE: 'attach-file', // Added for Messaging screen
   MIC: 'mic', // Added for Messaging screen
-  SEND: 'send', // Added for Messaging screen
-  PHONE: 'phone', // Added for Messaging screen
-  VIDEOCAM: 'videocam', // Added for Messaging screen
   INBOX: 'inbox', // Added for various empty states
   TITLE: 'title', // Added for gamification titles
   DIAMOND: 'diamond', // Added for premium rewards
   EMOTION: 'emoji-emotions', // Added for emoji packs
   LOCK: 'lock', // Added for requirements
   MONETIZE_ON: 'attach-money', // Added for coins currency
-  CHEVRON_UP: 'arrow-upward', // Added for leaderboard changes
-  CHEVRON_DOWN: 'arrow-downward', // Added for leaderboard changes
 
   // Upload screen specific icons
   SD_CARD: 'sd-card',
-  ACCESS_TIME: 'access-time',
   ADD: 'add',
   MONETIZE: 'attach-money',
-  LOADER: 'hourglass-empty',
   VERIFIED: 'verified',
   CHECK_ALL: 'done-all',
-  CLEAR_ALL: 'clear-all',
-  ALTERNATE_EMAIL: 'alternate-email',
   PALETTE: 'palette',
-  PERSON_ADD: 'person-add',
-  ALTERNATE_EMAIL: 'alternate-email',
   NOTIFICATIONS: 'notifications',
 
   // Community and groups specific icons
-  PEOPLE: 'people',
   GROUP: 'groups',
-  LOCK: 'lock',
   BOOK: 'menu-book',
-  CHECK: 'check',
-  CATEGORY: 'category',
-  INBOX: 'inbox',
-  CALENDAR: 'calendar-today',
-  DEVICES: 'devices',
-  SHARE: 'share',
-  CHEVRON_DOWN: 'expand-more',
-  CHEVRON_RIGHT: 'chevron-right',
-  ARROW_LEFT: 'arrow-back',
-  CLOSE: 'close',
-
-  // Gamification specific icons
-  LOCAL_FIRE_DEPARTMENT: 'local-fire-department',
-  FIBER_MANUAL_RECORD: 'fiber-manual-record',
-  CHEVRON_UP: 'expand-less',
-  CHEVRON_DOWN: 'expand-more',
-  SCHEDULE: 'schedule',
-  TRENDING_UP: 'trending-up',
-  EXPLORE: 'explore',
-  ACCESS_TIME: 'access-time',
-  STAR: 'star',
-  PLAY_CIRCLE: 'play-circle',
-  VIDEO_LIBRARY: 'video-library',
-  PERSON_ADD: 'person-add',
-  CHECK_CIRCLE: 'check-circle',
 
 } as const;
 

@@ -1,5 +1,4 @@
 // Hook exports
-export { useBottomNavigation } from './useBottomNavigation';
 export { useCategoryTabs } from './useCategoryTabs';
 export { useContinueWatching } from './useContinueWatching';
 export { useRecommendations } from './useRecommendations';

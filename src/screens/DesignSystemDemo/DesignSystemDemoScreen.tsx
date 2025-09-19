@@ -11,10 +11,7 @@ import {
   DesignProgress,
 } from '../../theme/design-system/components';
 import { spacing, color, typography } from '../../theme/design-system/utils';
-import { RadiusTokens } from '../../theme/design-system/tokens';
-
-// Import radius from tokens for styles
-const radius = RadiusTokens.sizes;
+import { radius } from '../../theme/design-system/tokens';
 
 const DesignSystemDemoScreen: React.FC = () => {
   const [inputValue, setInputValue] = useState('');
@@ -182,8 +179,8 @@ const DesignSystemDemoScreen: React.FC = () => {
           <DesignProgress value={progressValue} showLabel />
           <DesignProgress value={progressValue} size="sm" />
           <DesignProgress value={progressValue} size="lg" color={color.secondary} />
-          <DesignProgress value={75} showLabel color={color.semantic.success} />
-          <DesignProgress value={30} showLabel color={color.semantic.error} />
+          <DesignProgress value={75} showLabel color={color('successBackground')} />
+          <DesignProgress value={30} showLabel color={color('errorBackground')} />
           <DesignProgress variant="indeterminate" />
 
           <View style={styles.progressControls}>
@@ -214,10 +211,10 @@ const DesignSystemDemoScreen: React.FC = () => {
             </View>
           </View>
           <View style={styles.colorRow}>
-            <View style={[styles.colorBox, { backgroundColor: color.background.primary }]}>
+            <View style={[styles.colorBox, { backgroundColor: color('primary500') }]}>
               <DesignText variant="caption" color="#FFFFFF">Background</DesignText>
             </View>
-            <View style={[styles.colorBox, { backgroundColor: color.background.surface }]}>
+            <View style={[styles.colorBox, { backgroundColor: color('surface') }]}>
               <DesignText variant="caption" color="#FFFFFF">Surface</DesignText>
             </View>
           </View>
@@ -250,7 +247,7 @@ const DesignSystemDemoScreen: React.FC = () => {
           <DesignText variant="body" style={{ textAlign: 'center' }}>
             Spred Design System v2.0
           </DesignText>
-          <DesignText variant="caption" style={{ textAlign: 'center', color: color.text.tertiary }}>
+          <DesignText variant="caption" style={{ textAlign: 'center', color: color('textMuted') }}>
             Built with React Native and TypeScript
           </DesignText>
         </DesignCard>
@@ -264,72 +261,72 @@ const DesignSystemDemoScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: color.background.primary,
-    padding: spacing.get('md'),
+    backgroundColor: color('background'),
+    padding: spacing('md'),
   },
   sectionTitle: {
-    marginBottom: spacing.get('lg'),
-    color: color.text.primary,
+    marginBottom: spacing('lg'),
+    color: color('text'),
   },
   section: {
-    marginBottom: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    marginBottom: spacing('lg'),
+    padding: spacing('lg'),
   },
   buttonRow: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
-    marginBottom: spacing.get('md'),
+    gap: spacing('md'),
+    marginBottom: spacing('md'),
     flexWrap: 'wrap',
   },
   cardRow: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
-    marginBottom: spacing.get('md'),
+    gap: spacing('md'),
+    marginBottom: spacing('md'),
   },
   smallCard: {
     flex: 1,
-    padding: spacing.get('md'),
+    padding: spacing('md'),
   },
   badgeRow: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
-    marginBottom: spacing.get('md'),
+    gap: spacing('sm'),
+    marginBottom: spacing('md'),
     flexWrap: 'wrap',
   },
   avatarRow: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
-    marginBottom: spacing.get('md'),
+    gap: spacing('md'),
+    marginBottom: spacing('md'),
     alignItems: 'center',
   },
   progressControls: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
-    marginTop: spacing.get('md'),
+    gap: spacing('md'),
+    marginTop: spacing('md'),
   },
   colorRow: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
-    marginBottom: spacing.get('md'),
+    gap: spacing('md'),
+    marginBottom: spacing('md'),
   },
   colorBox: {
     flex: 1,
     height: 60,
-    borderRadius: radius.md,
+    borderRadius: radius.sizes.md,
     justifyContent: 'center',
     alignItems: 'center',
   },
   spacingDemo: {
-    gap: spacing.get('xs'),
+    gap: spacing('xs'),
   },
   spacingBox: {
-    backgroundColor: color.background.secondary,
-    borderRadius: radius.sm,
-    padding: spacing.get('sm'),
+    backgroundColor: color('gray100'),
+    borderRadius: radius.sizes.sm,
+    padding: spacing('sm'),
     alignItems: 'center',
   },
   bottomSpacing: {
-    height: spacing.get('xl'),
+    height: spacing('xl'),
   },
 });
 

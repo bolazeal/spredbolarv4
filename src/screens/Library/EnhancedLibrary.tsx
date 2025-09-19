@@ -511,13 +511,20 @@ const EnhancedLibrary = () => {
           style={[styles.tab, activeTab === 'downloads' && styles.activeTab]}
           onPress={() => setActiveTab('downloads')}
         >
-          <CustomText
-            style={[styles.tabText, activeTab === 'downloads' && styles.activeTabText]}
-            fontSize={16}
-            fontWeight="600"
-          >
-            Downloads
-          </CustomText>
+          <View style={styles.tabContent}>
+            <Icon
+              name={ICONS.DOWNLOAD}
+              size={20}
+              color={activeTab === 'downloads' ? '#FFFFFF' : '#B0B0B0'}
+            />
+            <CustomText
+              style={[styles.tabText, activeTab === 'downloads' && styles.activeTabText]}
+              fontSize={16}
+              fontWeight="600"
+            >
+              Downloads
+            </CustomText>
+          </View>
           {activeTab === 'downloads' && (
             <View style={styles.tabIndicator} />
           )}
@@ -527,13 +534,20 @@ const EnhancedLibrary = () => {
           style={[styles.tab, activeTab === 'mylist' && styles.activeTab]}
           onPress={() => setActiveTab('mylist')}
         >
-          <CustomText
-            style={[styles.tabText, activeTab === 'mylist' && styles.activeTabText]}
-            fontSize={16}
-            fontWeight="600"
-          >
-            My List
-          </CustomText>
+          <View style={styles.tabContent}>
+            <Icon
+              name={ICONS.HEART}
+              size={20}
+              color={activeTab === 'mylist' ? '#FFFFFF' : '#B0B0B0'}
+            />
+            <CustomText
+              style={[styles.tabText, activeTab === 'mylist' && styles.activeTabText]}
+              fontSize={16}
+              fontWeight="600"
+            >
+              My List
+            </CustomText>
+          </View>
           {activeTab === 'mylist' && (
             <View style={styles.tabIndicator} />
           )}
@@ -551,7 +565,7 @@ const EnhancedLibrary = () => {
             <CustomText style={styles.controlText} fontSize={14} color="#FFFFFF">
               Sort: {sortBy === 'date' ? 'Date' : sortBy === 'name' ? 'Name' : sortBy === 'size' ? 'Size' : 'Rating'}
             </CustomText>
-            <Icon name={showSortMenu ? ICONS.KEYBOARD_ARROW_UP : ICONS.KEYBOARD_ARROW_DOWN} size={16} color="#FFFFFF" />
+            <Icon name={showSortMenu ? ICONS.CHEVRON_UP : ICONS.CHEVRON_DOWN} size={16} color="#FFFFFF" />
           </TouchableOpacity>
 
           {activeTab === 'mylist' && (
@@ -742,6 +756,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     position: 'relative',
+  },
+  tabContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
   },
   activeTab: {
     // No background needed, using indicator instead

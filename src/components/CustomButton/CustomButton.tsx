@@ -48,7 +48,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       accessibilityLabel={accessibilityLabel || title}
       accessibilityRole="button"
     >
-      {image && <Image source={image} style={styles.buttonImage} />}
+      {image && <Image source={image || require('../../../assets/icon.png')} style={styles.buttonImage} />}
       <CustomText type="buttonText" style={[styles.buttonText, { color: colors.onPrimary }]}>{title}</CustomText>
     </TouchableOpacity>
   );

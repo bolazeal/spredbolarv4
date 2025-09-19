@@ -41,7 +41,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <View style={styles.container}>
       <ImageBackground
-        source={{ uri: backgroundImage }}
+        source={{
+        uri: backgroundImage || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+      }}
         style={styles.backgroundImage}
         resizeMode="cover"
       >

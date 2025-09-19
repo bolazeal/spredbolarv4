@@ -123,38 +123,38 @@ const DesignSystemDemoNavigation: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: color.background.primary,
+    backgroundColor: color('background'),
   },
   navCard: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
   },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   backButton: {
-    padding: spacing.get('sm'),
-    marginRight: spacing.get('md'),
+    padding: spacing('sm'),
+    marginRight: spacing('md'),
   },
   headerText: {
     flex: 1,
   },
   navTitle: {
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
     textAlign: 'center',
   },
   navSubtitle: {
     textAlign: 'center',
-    color: color.text.secondary,
-    marginBottom: spacing.get('lg'),
+    color: color('textSecondary'),
+    marginBottom: spacing('lg'),
   },
   navButtons: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     flexWrap: 'wrap',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
   },
   navButton: {
     minWidth: 100,

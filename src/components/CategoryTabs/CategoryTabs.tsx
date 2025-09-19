@@ -113,5 +113,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export { CategoryTabs };
 export default CategoryTabs;

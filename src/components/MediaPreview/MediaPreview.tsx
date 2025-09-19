@@ -151,7 +151,7 @@ export const MediaPreview: React.FC<MediaPreviewProps> = ({
         <View style={styles.mediaContainer}>
           {isImage ? (
             <Image
-              source={{ uri: file.uri }}
+              source={{ uri: file.uri || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image' }}
               style={styles.imagePreview}
               resizeMode="cover"
             />

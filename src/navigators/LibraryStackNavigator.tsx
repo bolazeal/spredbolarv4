@@ -23,7 +23,7 @@ const LibraryStackNavigator = () => {
       initialRouteName="EnhancedLibrary"
     >
       <Stack.Screen name="EnhancedLibrary" component={EnhancedLibrary} />
-      <Stack.Screen name="Download" component={EnhancedLibrary} />
+      <Stack.Screen name="Download" component={Download} />
       <Stack.Screen name="DownloadItems" component={DownloadItems} />
       <Stack.Screen name="PlayDownloadedVideo" component={PlayDownloadedVideos} />
       <Stack.Screen name="Favorites" component={Favorites} />

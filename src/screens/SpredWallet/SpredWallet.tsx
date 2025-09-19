@@ -313,9 +313,9 @@ const SpredWallet = () => {
             <CustomText style={styles.title} fontSize={16} fontWeight="600">
               Transaction History
             </CustomText>
-            <TouchableOpacity onPress={() => navigation.navigate('SpredWallet')}>
+            <TouchableOpacity onPress={() => navigation.goBack()}>
               <CustomText style={styles.seeAll} fontSize={14} color="#F45303">
-                See All
+                Go Back
               </CustomText>
             </TouchableOpacity>
           </View>

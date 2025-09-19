@@ -197,7 +197,7 @@ const FeaturedContentCard: React.FC<FeaturedContentCardProps> = ({
       >
         {/* Background Image with Overlay */}
         <Image
-          source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl}
+          source={imageUrl ? (typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl) : require('../../../assets/logo.png')}
           style={[
             styles.backgroundImage,
             {

@@ -49,7 +49,7 @@ const AppBar: React.FC<AppBarProps> = React.memo(({
   const notificationScaleValue = useRef(new Animated.Value(1)).current;
   const appBarOpacity = useRef(new Animated.Value(1)).current;
 
-  console.log('🔧 AppBar component is rendering');
+  
 
   useEffect(() => {
     loadUnreadCount();

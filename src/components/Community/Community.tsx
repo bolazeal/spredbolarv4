@@ -18,7 +18,7 @@ import { useTheme } from '../../theme';
 import { CustomText } from '../CustomText/CustomText';
 import { Icon } from '../Icon';
 import { ICONS } from '../../constants/icons';
-import { LazyImage } from '../LazyImage/LazyImage';
+import LazyImage from '../LazyImage/LazyImage';
 
 interface CommunityMember {
   id: string;
@@ -142,6 +142,7 @@ export const Community: React.FC<CommunityProps> = ({
         }
       ],
       isJoined: true,
+      isRequested: false,
       memberRole: 'admin',
       recentPosts: [
         {
@@ -196,6 +197,7 @@ export const Community: React.FC<CommunityProps> = ({
         }
       ],
       isJoined: true,
+      isRequested: false,
       memberRole: 'member',
       recentPosts: []
     },
@@ -351,7 +353,7 @@ export const Community: React.FC<CommunityProps> = ({
     return num.toString();
   };
 
-  const renderCategory = ({ item }: { item: typeof categories[0] }) => (
+  const renderCategory = (item: typeof categories[0]) => (
     <TouchableOpacity
       key={item.id}
       style={[
@@ -390,7 +392,9 @@ export const Community: React.FC<CommunityProps> = ({
         <View style={[styles.groupAvatar, { backgroundColor: colors.primary }]}>
           {item.avatar ? (
             <LazyImage
-              source={{ uri: item.avatar }}
+              source={{
+              uri: item.avatar || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+            }}
               style={styles.groupAvatarImage}
               resizeMode="cover"
             />
@@ -719,7 +723,9 @@ const GroupDetails: React.FC<{
         <View style={styles.groupCoverContainer}>
           {group.cover ? (
             <LazyImage
-              source={{ uri: group.cover }}
+              source={{
+              uri: group.cover || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+            }}
               style={styles.groupCover}
               resizeMode="cover"
             />
@@ -729,7 +735,9 @@ const GroupDetails: React.FC<{
           <View style={[styles.groupAvatarLarge, { backgroundColor: colors.primary }]}>
             {group.avatar ? (
               <LazyImage
-                source={{ uri: group.avatar }}
+                source={{
+                uri: group.avatar || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+              }}
                 style={styles.groupAvatarImage}
                 resizeMode="cover"
               />
@@ -1210,6 +1218,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+  createButtonText: {
+    fontSize: 16,
+    fontWeight: '600',
+  },
   tabsContainer: {
     flexDirection: 'row',
     paddingHorizontal: 16,
@@ -1687,9 +1699,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: '#666',
-  },
-  categoryText: {
-    fontWeight: '500',
   },
   privacyOptions: {
     flexDirection: 'row',

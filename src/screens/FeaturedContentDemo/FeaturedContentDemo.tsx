@@ -39,7 +39,12 @@ const SimpleContentCard = ({
   onPress?: () => void;
 }) => (
   <TouchableOpacity style={styles.card} onPress={onPress}>
-    <Image source={{ uri: imageUrl }} style={styles.cardImage} />
+    <Image
+      source={{
+        uri: imageUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+      }}
+      style={styles.cardImage}
+    />
     <View style={styles.cardContent}>
       <Text style={styles.cardTitle}>{title}</Text>
       {subtitle && <Text style={styles.cardSubtitle}>{subtitle}</Text>}

@@ -12,11 +12,11 @@ import { ICONS } from '../../constants/icons';
 import LiveStreamService from '../../services/LiveStreamService';
 
 const LivePlayer = ({ route, navigation }: any) => {
-  const { stream } = route.params;
+  const { stream } = route.params || {};
   const [chatMessages, setChatMessages] = useState<any[]>([]);
   const [newMessage, setNewMessage] = useState('');
   const [showChat, setShowChat] = useState(true);
-  const [viewers, setViewers] = useState(stream.viewers);
+  const [viewers, setViewers] = useState(stream?.viewers || 1000);
 
   useEffect(() => {
     loadChatMessages();
@@ -29,12 +29,14 @@ const LivePlayer = ({ route, navigation }: any) => {
   }, []);
 
   const loadChatMessages = async () => {
-    const messages = await LiveStreamService.getInstance().getChatMessages(stream.id);
-    setChatMessages(messages);
+    if (stream?.id) {
+      const messages = await LiveStreamService.getInstance().getChatMessages(stream.id);
+      setChatMessages(messages);
+    }
   };
 
   const sendMessage = async () => {
-    if (newMessage.trim()) {
+    if (newMessage.trim() && stream?.id) {
       await LiveStreamService.getInstance().sendChatMessage(
         stream.id,
         'CurrentUser',
@@ -59,7 +61,7 @@ const LivePlayer = ({ route, navigation }: any) => {
           <Icon name={ICONS.ARROW_LEFT} size={24} color="#fff" />
         </TouchableOpacity>
         <View style={styles.streamInfo}>
-          <Text style={styles.streamTitle}>{stream.title}</Text>
+          <Text style={styles.streamTitle}>{stream?.title || 'Live Stream'}</Text>
           <View style={styles.liveIndicator}>
             <View style={styles.liveDot} />
             <Text style={styles.liveText}>LIVE</Text>
@@ -70,7 +72,7 @@ const LivePlayer = ({ route, navigation }: any) => {
 
       <View style={styles.videoArea}>
         <Text style={styles.videoPlaceholder}>Live Stream Video Player</Text>
-        <Text style={styles.streamerName}>by {stream.streamer}</Text>
+        <Text style={styles.streamerName}>by {stream?.streamer || 'Stream Host'}</Text>
       </View>
 
       {showChat && (

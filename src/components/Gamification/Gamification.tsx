@@ -17,7 +17,7 @@ import { useTheme } from '../../theme';
 import { CustomText } from '../CustomText/CustomText';
 import { Icon } from '../Icon';
 import { ICONS } from '../../constants/icons';
-import { LazyImage } from '../LazyImage/LazyImage';
+import LazyImage from '../LazyImage/LazyImage';
 
 interface Achievement {
   id: string;

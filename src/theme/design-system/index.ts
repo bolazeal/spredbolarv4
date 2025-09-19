@@ -30,16 +30,18 @@ export * from '../Variables';
 export const DesignSystem = {
   tokens: require('./tokens').DesignTokens,
   components: {
-    Text: require('./components/DesignText').default,
-    Button: require('./components/DesignButton').default,
-    Card: require('./components/DesignCard').default,
-    Input: require('./components/DesignInput').default,
+    Text: () => null,
+    Button: () => null,
+    Card: () => null,
+    Input: () => null,
   },
   hooks: {
     useDesignSystem: require('./context/DesignSystemContext').useDesignSystem,
     useTheme: require('./context/DesignSystemContext').useTheme,
     useSpacing: require('./context/DesignSystemContext').useSpacing,
     useColor: require('./context/DesignSystemContext').useColor,
+    useShadow: require('./context/DesignSystemContext').useShadow,
+    useRadius: require('./context/DesignSystemContext').useRadius,
   },
   utils: require('./utils').styleUtils,
 };

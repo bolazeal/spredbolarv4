@@ -60,7 +60,7 @@ const WalletExample: React.FC = () => {
             <DesignProgress
               value={(monthlySpending / monthlyLimit) * 100}
               showLabel
-              color={color.semantic.success}
+              color={color('successBackground')}
               style={styles.spendingProgress}
             />
           </View>
@@ -163,7 +163,7 @@ const WalletExample: React.FC = () => {
                   <View style={styles.transactionLeft}>
                     <View style={[
                       styles.transactionIcon,
-                      { backgroundColor: transaction.type === 'receive' ? color.semantic.success : color.semantic.error }
+                      { backgroundColor: transaction.type === 'receive' ? color('successBackground') : color('errorBackground') }
                     ]}>
                       <DesignText variant="body" style={styles.transactionIconText}>
                         {transaction.type === 'receive' ? '⬇️' : '⬆️'}
@@ -178,7 +178,7 @@ const WalletExample: React.FC = () => {
                   </View>
                   <DesignText variant="body" style={[
                     styles.transactionAmount,
-                    { color: transaction.type === 'receive' ? color.semantic.success : color.semantic.error }
+                    { color: transaction.type === 'receive' ? color('successBackground') : color('errorBackground') }
                   ]}>
                     {transaction.type === 'receive' ? '+' : '-'}${transaction.amount.toFixed(2)}
                   </DesignText>
@@ -240,22 +240,22 @@ const WalletExample: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: color.background.primary,
+    backgroundColor: color('background'),
   },
   balanceCard: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
     alignItems: 'center',
   },
   balanceLabel: {
-    color: color.text.secondary,
-    marginBottom: spacing.get('sm'),
+    color: color('textSecondary'),
+    marginBottom: spacing('sm'),
   },
   balanceAmount: {
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
   },
   balanceBadge: {
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   spendingContainer: {
     width: '100%',
@@ -264,69 +264,69 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
   },
   spendingProgress: {
     height: 8,
   },
   tabContainer: {
     flexDirection: 'row',
-    marginHorizontal: spacing.get('lg'),
-    marginBottom: spacing.get('md'),
-    backgroundColor: color.background.secondary,
+    marginHorizontal: spacing('lg'),
+    marginBottom: spacing('md'),
+    backgroundColor: color('gray100'),
     borderRadius: 12,
-    padding: spacing.get('xs'),
+    padding: spacing('xs'),
   },
   tabButton: {
     flex: 1,
   },
   tabCard: {
-    marginHorizontal: spacing.get('lg'),
-    marginBottom: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    marginHorizontal: spacing('lg'),
+    marginBottom: spacing('lg'),
+    padding: spacing('lg'),
   },
   tabTitle: {
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   formContainer: {
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   input: {
-    padding: spacing.get('md'),
-    backgroundColor: color.background.secondary,
+    padding: spacing('md'),
+    backgroundColor: color('gray100'),
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: color.border.default,
+    borderColor: color('border'),
   },
   inputLabel: {
-    marginTop: spacing.get('md'),
+    marginTop: spacing('md'),
   },
   quickAmounts: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
     flexWrap: 'wrap',
   },
   quickAmountButton: {
     minWidth: 70,
   },
   sendButton: {
-    marginTop: spacing.get('lg'),
+    marginTop: spacing('lg'),
   },
   receiveContainer: {
     alignItems: 'center',
-    gap: spacing.get('lg'),
+    gap: spacing('lg'),
   },
   qrPlaceholder: {
     width: 200,
     height: 200,
-    backgroundColor: color.background.secondary,
+    backgroundColor: color('gray100'),
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
   },
   qrIcon: {
     fontSize: 48,
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
   },
   receiveAddress: {
     fontFamily: 'monospace',
@@ -336,20 +336,20 @@ const styles = StyleSheet.create({
     minWidth: 150,
   },
   transactionsList: {
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   transactionItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingVertical: spacing.get('sm'),
+    paddingVertical: spacing('sm'),
     borderBottomWidth: 1,
-    borderBottomColor: color.border.default,
+    borderBottomColor: color('border'),
   },
   transactionLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   transactionIcon: {
     width: 40,
@@ -362,21 +362,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   transactionDate: {
-    color: color.text.tertiary,
+    color: color('textMuted'),
   },
   transactionAmount: {
     fontWeight: 'bold',
   },
   actionsCard: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
   },
   actionsTitle: {
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   quickActions: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
     flexWrap: 'wrap',
   },
   quickActionButton: {
@@ -385,19 +385,19 @@ const styles = StyleSheet.create({
   },
   statsContainer: {
     flexDirection: 'row',
-    margin: spacing.get('lg'),
-    gap: spacing.get('md'),
+    margin: spacing('lg'),
+    gap: spacing('md'),
   },
   statCard: {
     flex: 1,
     alignItems: 'center',
-    padding: spacing.get('md'),
+    padding: spacing('md'),
   },
   statNumber: {
-    marginBottom: spacing.get('xs'),
+    marginBottom: spacing('xs'),
   },
   bottomSpacing: {
-    height: spacing.get('xl'),
+    height: spacing('xl'),
   },
 });
 

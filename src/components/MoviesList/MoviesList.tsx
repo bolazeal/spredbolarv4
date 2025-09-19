@@ -50,7 +50,7 @@ const MoviesList: React.FC<MoviesListProps> = ({
       activeOpacity={0.7}
     >
       <Image
-        source={{ uri: item.thumbnailUrl }}
+        source={{ uri: item.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image' }}
         style={styles.movieThumbnail}
         resizeMode="cover"
       />

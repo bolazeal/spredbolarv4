@@ -4,7 +4,21 @@
 import { StyleSheet } from 'react-native';
 import { ThemeVariables } from '../../@types/theme';
 
-export default function ({ FontSize, Colors }: ThemeVariables) {
+// Temporary fix for missing properties
+interface ExtendedThemeVariables extends ThemeVariables {
+  FontSize: {
+    hero: number;
+    xxlarge: number;
+    xlarge: number;
+    medium: number;
+    regular: number;
+    small: number;
+    tiny: number;
+  };
+  Colors: ThemeVariables;
+}
+
+export default function ({ FontSize, Colors }: ExtendedThemeVariables) {
   const baseLineHeight = FontSize.regular * 1.5;
 
   return StyleSheet.create({

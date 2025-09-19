@@ -51,6 +51,19 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
     return () => clearTimeout(timeout);
   }, []);
 
+  // Handle navigation based on auth state
+  useEffect(() => {
+    if (!isLoading && navigationRef) {
+      if (isAuthenticated) {
+        console.log('🧭 Navigating to Main (authenticated)');
+        navigationRef.navigate('Main' as any);
+      } else {
+        console.log('🧭 Navigating to Auth (unauthenticated)');
+        navigationRef.navigate('Auth' as any);
+      }
+    }
+  }, [isLoading, isAuthenticated, navigationRef]);
+
   const checkAuthState = async () => {
     try {
       console.log('🔍 Checking auth state...');
@@ -91,11 +104,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
           const parsedUser = JSON.parse(userData);
           setUser(parsedUser);
           console.log('✅ User set in state:', parsedUser.email);
-          // Navigate to main screen after successful login
-          if (navigationRef) {
-            console.log('🧭 Navigating to Main screen');
-            navigationRef.navigate('Main' as any);
-          }
         }
       } else {
         console.log('❌ Login failed - authService returned false');
@@ -116,11 +124,6 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       setIsLoading(true);
       await authService.logout();
       setUser(null);
-      // Navigate to auth screen after logout
-      if (navigationRef) {
-        console.log('🧭 Navigating to Auth screen');
-        navigationRef.navigate('Auth' as any);
-      }
     } catch (error) {
       console.error('Logout error:', error);
     } finally {

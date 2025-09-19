@@ -158,34 +158,34 @@ const LoginFormExample: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: color.background.primary,
+    backgroundColor: color('background'),
   },
   content: {
-    padding: spacing.get('lg'),
+    padding: spacing('lg'),
     minHeight: '100%',
   },
   header: {
     alignItems: 'center',
-    marginBottom: spacing.get('xl'),
-    marginTop: spacing.get('xl'),
+    marginBottom: spacing('xl'),
+    marginTop: spacing('xl'),
   },
   title: {
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
     textAlign: 'center',
   },
   subtitle: {
     textAlign: 'center',
-    color: color.text.secondary,
+    color: color('textSecondary'),
   },
   formCard: {
-    padding: spacing.get('xl'),
-    marginBottom: spacing.get('lg'),
+    padding: spacing('xl'),
+    marginBottom: spacing('lg'),
   },
   rememberRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   checkboxContainer: {
     flexDirection: 'row',
@@ -195,9 +195,9 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderWidth: 2,
-    borderColor: color.border.default,
+    borderColor: color('border'),
     borderRadius: 4,
-    marginRight: spacing.get('sm'),
+    marginRight: spacing('sm'),
   },
   rememberText: {
     fontSize: 14,
@@ -207,25 +207,25 @@ const styles = StyleSheet.create({
     paddingVertical: 0,
   },
   loginButton: {
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   divider: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   dividerLine: {
     flex: 1,
     height: 1,
-    backgroundColor: color.border.default,
+    backgroundColor: color('border'),
   },
   dividerText: {
-    marginHorizontal: spacing.get('md'),
-    color: color.text.tertiary,
+    marginHorizontal: spacing('md'),
+    color: color('textMuted'),
   },
   socialButtons: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   socialButton: {
     flex: 1,
@@ -234,17 +234,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: spacing.get('xl'),
+    marginBottom: spacing('xl'),
   },
   features: {
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   featureCard: {
-    padding: spacing.get('md'),
+    padding: spacing('md'),
     alignItems: 'center',
   },
   featureTitle: {
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
     textAlign: 'center',
   },
 });

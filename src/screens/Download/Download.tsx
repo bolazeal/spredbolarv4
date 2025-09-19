@@ -174,7 +174,12 @@ const Download = () => {
           >
             <View style={{ display: 'flex', flexDirection: 'row', marginVertical: 10 }}>
               <View>
-                <Image source={{ uri: `${movie.thumbnail}` }} style={{ width: 80, height: 80, borderRadius: 5 }} />
+                <Image
+                      source={{
+                        uri: movie.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                      }}
+                      style={{ width: 80, height: 80, borderRadius: 5 }}
+                    />
               </View>
               <View style={{ marginLeft: 10, justifyContent: 'center' }}>
                 <CustomText fontSize={14} fontWeight="700">{truncateText(movie?.name)}</CustomText>
@@ -191,7 +196,12 @@ const Download = () => {
     return recommended.map(movie => (
       <View key={movie.key} style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-around', marginTop: 10 }}>
         <View>
-          <Image source={{ uri: movie.thumbnailUrl }} style={{ width: 80, height: 80, borderRadius: 5 }} />
+          <Image
+            source={{
+              uri: movie.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+            }}
+            style={{ width: 80, height: 80, borderRadius: 5 }}
+          />
         </View>
         <View style={{ marginLeft: 10 }}>
           <CustomText fontSize={14} fontWeight="700">{movie.title}</CustomText>
@@ -464,7 +474,12 @@ const Download = () => {
 
                     <View style={styles.thumbnailContainer}>
                       {item.thumbnail ? (
-                        <Image source={{ uri: item.thumbnail }} style={styles.thumbnail} />
+                        <Image
+                          source={{
+                            uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                          }}
+                          style={styles.thumbnail}
+                        />
                       ) : (
                         <View style={styles.thumbnailPlaceholder}>
                           <Icon name={ICONS.PLAY} size={24} color="#FF6B35" />

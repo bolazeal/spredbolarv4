@@ -13,7 +13,6 @@ import {
 } from '../screens';
 import ResetPassword from '../screens/ResetPassword';
 import ConfirmEmail from '../screens/ConfirmEmail';
-import LandingScreen from '../screens/LandingScreen';
 
 const Stack = createStackNavigator<AuthStackParamList>();
 
@@ -24,9 +23,8 @@ const AuthNavigator = () => {
         headerShown: false,
         cardStyle: { backgroundColor: '#353535' }
       }}
-      initialRouteName="Landing"
+      initialRouteName="SignIn"
     >
-      <Stack.Screen name="Landing" component={LandingScreen} />
       <Stack.Screen name="SignIn" component={SignIn} />
       <Stack.Screen name="Register" component={Register} />
       <Stack.Screen name="ForgotPassword" component={ForgotPassword} />

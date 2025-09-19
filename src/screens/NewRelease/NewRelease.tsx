@@ -61,7 +61,12 @@ const NewRelease = () => {
           {newReleases[0] && (
             <TouchableOpacity onPress={() => navigation.navigate('PlayVideos', { item: newReleases[0] })}>
               <View style={{ height: 212, backgroundColor: '#ffffff', borderRadius: 5 }}>
-                <Image style={{ resizeMode: 'cover', justifyContent: 'center', height: 212 }} source={{ uri: newReleases[0]?.thumbnailUrl }} />
+                <Image
+                  style={{ resizeMode: 'cover', justifyContent: 'center', height: 212 }}
+                  source={{
+                    uri: newReleases[0]?.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                  }}
+                />
               </View>
             </TouchableOpacity>
           )}
@@ -79,7 +84,12 @@ const NewRelease = () => {
           contentContainerStyle={{ paddingHorizontal: 10, justifyContent: 'center', alignItems: 'center' }}
           renderItem={({ item }) => (
             <TouchableOpacity key={item.key} onPress={() => navigation.navigate('PlayVideos', { item })}>
-              <Image source={{ uri: item?.thumbnailUrl }} style={{ width: 100, height: 170, resizeMode: 'cover', marginHorizontal: 8, marginVertical: 12 }} />
+              <Image
+                      source={{
+                        uri: item?.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                      }}
+                      style={{ width: 100, height: 170, resizeMode: 'cover', marginHorizontal: 8, marginVertical: 12 }}
+                    />
             </TouchableOpacity>
           )}
         />
@@ -95,7 +105,12 @@ const NewRelease = () => {
           contentContainerStyle={{ paddingHorizontal: 10, justifyContent: 'center', alignItems: 'center' }}
           renderItem={({ item }) => (
             <TouchableOpacity key={item.key} onPress={() => navigation.navigate('PlayVideos', { item })}>
-              <Image source={{ uri: item?.thumbnailUrl }} style={{ width: 100, height: 170, resizeMode: 'cover', marginHorizontal: 8, marginVertical: 12 }} />
+              <Image
+                      source={{
+                        uri: item?.thumbnailUrl || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                      }}
+                      style={{ width: 100, height: 170, resizeMode: 'cover', marginHorizontal: 8, marginVertical: 12 }}
+                    />
             </TouchableOpacity>
           )}
         />

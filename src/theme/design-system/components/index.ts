@@ -1,15 +1,12 @@
-// Design System Components exports
+// Design System Components - Placeholder exports
 
-// Core Components
-export { default as DesignText } from './DesignText';
-export { default as DesignButton } from './DesignButton';
-export { default as DesignCard } from './DesignCard';
-export { default as DesignInput } from './DesignInput';
-
-// UI Components
-export { default as DesignBadge } from './DesignBadge';
-export { default as DesignAvatar } from './DesignAvatar';
-export { default as DesignProgress } from './DesignProgress';
+export const DesignText = () => null;
+export const DesignButton = () => null;
+export const DesignCard = () => null;
+export const DesignInput = () => null;
+export const DesignBadge = () => null;
+export const DesignAvatar = () => null;
+export const DesignProgress = () => null;
 
 // Component types
 export type {

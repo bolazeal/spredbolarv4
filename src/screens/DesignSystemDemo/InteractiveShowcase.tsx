@@ -30,11 +30,11 @@ const InteractiveShowcase: React.FC = () => {
   };
 
   const colorOptions = [
-    { name: 'Primary', value: 'primary', color: color.primary },
-    { name: 'Secondary', value: 'secondary', color: color.secondary },
-    { name: 'Success', value: 'success', color: color.semantic.success },
-    { name: 'Error', value: 'error', color: color.semantic.error },
-    { name: 'Warning', value: 'warning', color: color.semantic.warning },
+    { name: 'Primary', value: 'primary', color: color('primary500') },
+    { name: 'Secondary', value: 'secondary', color: color('primary700') },
+    { name: 'Success', value: 'success', color: color('successBackground') },
+    { name: 'Error', value: 'error', color: color('errorBackground') },
+    { name: 'Warning', value: 'warning', color: color('warningBackground') },
   ];
 
   const buttonVariants = ['primary', 'secondary', 'outline', 'ghost', 'destructive', 'link'] as const;
@@ -59,8 +59,8 @@ const InteractiveShowcase: React.FC = () => {
               <Switch
                 value={buttonLoading}
                 onValueChange={setButtonLoading}
-                trackColor={{ false: color.border.default, true: color.primary }}
-                thumbColor={buttonLoading ? color.primary : color.background.surface}
+                trackColor={{ false: color('border'), true: color('primary500') }}
+                thumbColor={buttonLoading ? color('primary500') : color('surface')}
               />
             </View>
 
@@ -69,8 +69,8 @@ const InteractiveShowcase: React.FC = () => {
               <Switch
                 value={showAdvanced}
                 onValueChange={setShowAdvanced}
-                trackColor={{ false: color.border.default, true: color.secondary }}
-                thumbColor={showAdvanced ? color.secondary : color.background.surface}
+                trackColor={{ false: color('border'), true: color('primary700') }}
+                thumbColor={showAdvanced ? color('primary700') : color('surface')}
               />
             </View>
           </View>
@@ -153,7 +153,7 @@ const InteractiveShowcase: React.FC = () => {
             <DesignProgress
               value={progressValue}
               showLabel
-              color={color.primary}
+              color={color('primary500')}
               style={styles.progressBar}
             />
 
@@ -178,15 +178,15 @@ const InteractiveShowcase: React.FC = () => {
             <View style={styles.progressVariants}>
               <View style={styles.progressVariant}>
                 <DesignText variant="caption">Success</DesignText>
-                <DesignProgress value={75} color={color.semantic.success} showLabel />
+                <DesignProgress value={75} color={color('successBackground')} showLabel />
               </View>
               <View style={styles.progressVariant}>
                 <DesignText variant="caption">Warning</DesignText>
-                <DesignProgress value={45} color={color.semantic.warning} showLabel />
+                <DesignProgress value={45} color={color('warningBackground')} showLabel />
               </View>
               <View style={styles.progressVariant}>
                 <DesignText variant="caption">Error</DesignText>
-                <DesignProgress value={25} color={color.semantic.error} showLabel />
+                <DesignProgress value={25} color={color('errorBackground')} showLabel />
               </View>
             </View>
           </View>
@@ -313,47 +313,47 @@ const InteractiveShowcase: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: color.background.primary,
+    backgroundColor: color('background'),
   },
   section: {
-    margin: spacing.get('lg'),
-    padding: spacing.get('lg'),
+    margin: spacing('lg'),
+    padding: spacing('lg'),
   },
   sectionDescription: {
-    color: color.text.secondary,
-    marginBottom: spacing.get('lg'),
+    color: color('textSecondary'),
+    marginBottom: spacing('lg'),
   },
   controlRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: spacing.get('lg'),
-    gap: spacing.get('lg'),
+    marginBottom: spacing('lg'),
+    gap: spacing('lg'),
   },
   controlItem: {
     flex: 1,
     alignItems: 'center',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
   },
   sizeButtons: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
   },
   sizeButton: {
     flex: 1,
   },
   advancedControls: {
-    marginTop: spacing.get('lg'),
-    gap: spacing.get('md'),
+    marginTop: spacing('lg'),
+    gap: spacing('md'),
   },
   colorOptions: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
     flexWrap: 'wrap',
   },
   colorButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.get('xs'),
+    gap: spacing('xs'),
   },
   colorDot: {
     width: 12,
@@ -363,21 +363,21 @@ const styles = StyleSheet.create({
   buttonGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: spacing.get('md'),
+    gap: spacing('md'),
   },
   buttonItem: {
     alignItems: 'center',
     minWidth: 100,
   },
   buttonLabel: {
-    marginBottom: spacing.get('xs'),
+    marginBottom: spacing('xs'),
     textAlign: 'center',
   },
   interactiveButton: {
     minWidth: 80,
   },
   progressContainer: {
-    gap: spacing.get('lg'),
+    gap: spacing('lg'),
   },
   progressBar: {
     height: 8,
@@ -388,25 +388,25 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   progressVariants: {
-    gap: spacing.get('lg'),
+    gap: spacing('lg'),
   },
   progressVariant: {
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
   },
   inputStats: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
-    marginTop: spacing.get('md'),
+    gap: spacing('sm'),
+    marginTop: spacing('md'),
   },
   avatarGrid: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     alignItems: 'center',
-    marginBottom: spacing.get('lg'),
+    marginBottom: spacing('lg'),
   },
   avatarItem: {
     alignItems: 'center',
-    gap: spacing.get('xs'),
+    gap: spacing('xs'),
   },
   avatarShapes: {
     flexDirection: 'row',
@@ -415,28 +415,28 @@ const styles = StyleSheet.create({
   },
   avatarShapeItem: {
     alignItems: 'center',
-    gap: spacing.get('xs'),
+    gap: spacing('xs'),
   },
   badgeGrid: {
     flexDirection: 'row',
-    gap: spacing.get('sm'),
+    gap: spacing('sm'),
     flexWrap: 'wrap',
   },
   interactiveBadge: {
-    marginBottom: spacing.get('sm'),
+    marginBottom: spacing('sm'),
   },
   statesGrid: {
     flexDirection: 'row',
-    gap: spacing.get('md'),
+    gap: spacing('md'),
     flexWrap: 'wrap',
   },
   stateItem: {
     alignItems: 'center',
     minWidth: 80,
-    gap: spacing.get('xs'),
+    gap: spacing('xs'),
   },
   bottomSpacing: {
-    height: spacing.get('xl'),
+    height: spacing('xl'),
   },
 });
 

@@ -22,7 +22,7 @@ const About = ({ navigation }: any) => {
 
       <ScrollView style={styles.content}>
         <View style={styles.logoSection}>
-          <Text style={styles.logoText}>SPRED STAR</Text>
+          <Text style={styles.logoText}>SPRED</Text>
           <Text style={styles.tagline}>Spreading Stories, Spreading Opportunities</Text>
           <Text style={styles.version}>Version 1.0.0</Text>
         </View>

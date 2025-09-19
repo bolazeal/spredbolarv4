@@ -30,7 +30,7 @@ const AuthChecker = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.logo}>SPRED STAR</Text>
+      <Text style={styles.logo}>SPRED</Text>
       <Text style={styles.text}>Initializing...</Text>
     </View>
   );

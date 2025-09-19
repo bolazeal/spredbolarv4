@@ -315,7 +315,12 @@ const EnhancedDownload = () => {
                     
                     <View style={styles.gridThumbnailContainer}>
                       {item.thumbnail ? (
-                        <Image source={{ uri: item.thumbnail }} style={styles.gridThumbnail} />
+                        <Image
+                        source={{
+                          uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                        }}
+                        style={styles.gridThumbnail}
+                      />
                       ) : (
                         <View style={styles.gridThumbnailPlaceholder}>
                           <Icon name={ICONS.PLAY} size={32} color="#FF6B35" />
@@ -378,7 +383,12 @@ const EnhancedDownload = () => {
                     
                     <View style={styles.thumbnailContainer}>
                       {item.thumbnail ? (
-                        <Image source={{ uri: item.thumbnail }} style={styles.thumbnail} />
+                        <Image
+                          source={{
+                            uri: item.thumbnail || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                          }}
+                          style={styles.thumbnail}
+                        />
                       ) : (
                         <View style={styles.thumbnailPlaceholder}>
                           <Icon name={ICONS.PLAY} size={24} color="#FF6B35" />

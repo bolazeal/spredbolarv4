@@ -276,7 +276,9 @@ const ContentRowItem: React.FC<{
           <Animated.View style={{ opacity: fadeAnim }}>
             <Image
               key={`primary-${retryCount}`} // Force re-render on retry
-              source={{ uri: item.thumbnailUrl || item.thumbnail || item.image || item.poster || '' }}
+              source={{
+                    uri: item.thumbnailUrl || item.thumbnail || item.image || item.poster || 'https://via.placeholder.com/300x200/cccccc/969696?text=No+Image'
+                  }}
               style={styles.thumbnail}
               resizeMode="cover"
               onLoad={handleImageLoad}

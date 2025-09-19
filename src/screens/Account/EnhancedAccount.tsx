@@ -414,7 +414,7 @@ const EnhancedAccount = () => {
         <View style={styles.sectionContainer}>
           <View style={styles.header}>
             <Text style={styles.title}>Transaction History</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('SpredWallet')}>
+            <TouchableOpacity onPress={() => navigation.navigate('Main', { screen: 'ProfileStack', params: { screen: 'SpredWallet' } })}>
               <Text style={styles.seeAll}>See All</Text>
             </TouchableOpacity>
           </View>

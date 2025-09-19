@@ -21,6 +21,8 @@ import { CategorySection } from '../../components/Streaming/CategorySection';
 import { Icon } from '../../components/Icon';
 import { ICONS } from '../../constants/icons';
 import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { HomeStackParamList } from '../../@types/navigation';
 import { SocialInteraction } from '../../components/SocialInteraction/SocialInteraction';
 import { Comments } from '../../components/Comments/Comments';
 
@@ -37,6 +39,7 @@ interface ContentItem {
   isInWatchlist?: boolean;
   likes?: number;
   views?: number;
+  subtitle?: string;
 }
 
 interface HeroItem {
@@ -46,6 +49,8 @@ interface HeroItem {
   description: string;
   imageUrl: ImageSourcePropType;
   featured: boolean;
+  isLive?: boolean;
+  genre?: string;
 }
 
 interface HomepageProps {
@@ -347,6 +352,20 @@ export const Homepage: React.FC<HomepageProps> = ({
 
   const handleMorePress = (category: string) => {
     console.log('More pressed for category:', category);
+
+    // Map internal category names to display categories
+    const categoryMap: Record<string, string> = {
+      'spred-originals': 'ORIGINALS',
+      'live-stream': 'LIVE',
+      'top-naija': 'MOVIES',
+      'trending-skits': 'COMEDY',
+      'shorts': 'SHORTS'
+    };
+
+    const displayCategory = categoryMap[category];
+    if (displayCategory) {
+      navigation.navigate('SimpleCategoryScreen', { category: displayCategory });
+    }
   };
 
   const handleContentPress = (id: string) => {
@@ -363,23 +382,29 @@ export const Homepage: React.FC<HomepageProps> = ({
     const contentItem = allContent.find(item => item.id === id);
 
     if (contentItem) {
-      // Create a movie object compatible with PlayVideos component
-      const movieData = {
-        _ID: contentItem.id,
-        title: contentItem.title,
-        thumbnailUrl: typeof contentItem.imageUrl === 'string' ? contentItem.imageUrl : undefined,
-        genre: contentItem.genre || 'Various',
-        year: '2024',
-        description: `${contentItem.title} - Featured content on SPRED platform. ${contentItem.subtitle || ''}`,
-        details: {
-          language: 'English',
+      // Check if it's a live stream
+      if (contentItem.isLive) {
+        // Navigate to Live player for live content
+        navigation.navigate('LivePlayer');
+      } else {
+        // Create a movie object compatible with PlayVideos component for regular content
+        const movieData = {
+          _ID: contentItem.id,
+          title: contentItem.title,
+          thumbnailUrl: typeof contentItem.imageUrl === 'string' ? contentItem.imageUrl : undefined,
           genre: contentItem.genre || 'Various',
-          cast: 'Various Artists',
-          director: 'Various Directors'
-        }
-      };
+          year: '2024',
+          description: `${contentItem.title} - Featured content on SPRED platform. ${contentItem.subtitle || ''}`,
+          details: {
+            language: 'English',
+            genre: contentItem.genre || 'Various',
+            cast: 'Various Artists',
+            director: 'Various Directors'
+          }
+        };
 
-      navigation.navigate('PlayVideos', { item: movieData });
+        navigation.navigate('PlayVideos', { item: movieData });
+      }
     } else {
       console.log(`Content with ID ${id} not found`);
     }
@@ -441,6 +466,7 @@ export const Homepage: React.FC<HomepageProps> = ({
         onProfilePress={onProfilePress}
         onTabChange={handleTabChange}
         activeTab={activeTab}
+        navigation={navigation}
       />
 
       {/* Main Content */}
@@ -559,16 +585,7 @@ export const Homepage: React.FC<HomepageProps> = ({
           icon={ICONS.VIDEO}
         />
 
-        {/* Homepage Real Preview Button */}
-        <View style={styles.previewButtonContainer}>
-          <TouchableOpacity
-            style={styles.previewButton}
-            onPress={() => navigation.navigate('HomepageReal')}
-          >
-            <Text style={styles.previewButtonText}>HOMEPAGE REAL PREVIEW</Text>
-          </TouchableOpacity>
-        </View>
-
+  
   
         {/* Add bottom spacing for safe area */}
         <View style={styles.bottomSpacing} />
@@ -584,8 +601,8 @@ export const Homepage: React.FC<HomepageProps> = ({
             [
               { text: 'Search', onPress: () => navigation.navigate('Search') },
               { text: 'Downloads', onPress: () => navigation.navigate('Download') },
-              { text: 'Library', onPress: () => navigation.navigate('EnhancedLibrary') },
-              { text: 'Upload', onPress: () => navigation.navigate('UploadStack') },
+              { text: 'Library', onPress: () => navigation.navigate('EnhancedLibrary', undefined) },
+              { text: 'Upload', onPress: () => navigation.navigate('UploadStack', undefined) },
               { text: 'Cancel', style: 'cancel' },
             ]
           );
@@ -728,29 +745,7 @@ const styles = StyleSheet.create({
   bottomSpacing: {
     height: Spacing.xxl,
   },
-  previewButtonContainer: {
-    paddingHorizontal: Spacing.md,
-    marginVertical: Spacing.md,
-  },
-  previewButton: {
-    backgroundColor: '#F45303',
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
-    borderRadius: 8,
-    alignItems: 'center',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.3,
-    shadowRadius: 4,
-  },
-  previewButtonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
-    letterSpacing: 0.5,
-  },
-  floatingActionButton: {
+    floatingActionButton: {
     position: 'absolute',
     bottom: 20,
     right: 20,

@@ -199,4 +199,8 @@ export const withPerformanceMonitoring = <P extends object>(
   return MonitoredComponent;
 };
 
-export default PerformanceMonitor;
+export const measureRender = PerformanceMonitor.getInstance().measureRenderTime;
+export const trackNetworkRequest = PerformanceMonitor.getInstance().measureNetworkRequest;
+export const trackNetworkResponse = PerformanceMonitor.getInstance().measureNetworkRequest;
+export const trackCacheHit = PerformanceMonitor.getInstance().startMeasure;
+export const trackCacheMiss = PerformanceMonitor.getInstance().startMeasure;

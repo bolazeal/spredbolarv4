@@ -52,7 +52,7 @@ const LoginScreen = () => {
       <StatusBar barStyle="light-content" backgroundColor="#1a1a1a" />
       
       <View style={styles.header}>
-        <Text style={styles.logo}>SPRED STAR</Text>
+        <Text style={styles.logo}>SPRED</Text>
         <Text style={styles.subtitle}>Welcome back</Text>
       </View>
 

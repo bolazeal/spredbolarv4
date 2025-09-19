@@ -75,7 +75,7 @@ const ApplicationNavigator = () => {
         <StatusBar barStyle='light-content' backgroundColor={colors.background} translucent={false} />
         <Stack.Navigator
           screenOptions={{ headerShown: false }}
-          initialRouteName={isAuthenticated ? "Main" : "Auth"}
+          initialRouteName="Startup"
         >
           <Stack.Screen name="Startup" component={Startup} />
           <Stack.Screen name="Main" component={BottomTab} />

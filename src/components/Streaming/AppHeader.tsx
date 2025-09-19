@@ -3,8 +3,9 @@ import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-nati
 import { Appbar, Searchbar } from 'react-native-paper';
 import { useTheme } from '../../theme/ThemeContext';
 import { Colors, Spacing } from '../../theme/Variables';
-import Icon from 'react-native-vector-icons/MaterialIcons';
 import SpredLogo from '../Logo/SpredLogo';
+import { Icon } from '../../components/Icon/Icon';
+import { ICONS } from '../../constants/icons';
 
 interface AppHeaderProps {
   title?: string;
@@ -13,6 +14,7 @@ interface AppHeaderProps {
   onTabChange?: (tab: string) => void;
   activeTab?: string;
   navigation?: any;
+  onSearchQueryChange?: (query: string) => void;
 }
 
 const TABS = [
@@ -27,9 +29,11 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
   onTabChange,
   activeTab = 'ORIGINALS',
   navigation,
+  onSearchQueryChange,
 }) => {
   const { colors } = useTheme();
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleTabPress = (tab: string) => {
     // Handle navigation for category tabs
@@ -37,8 +41,8 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       const categoryMap: Record<string, string> = {
         'ORIGINALS': 'ORIGINALS',
         'MOVIES': 'MOVIES',
+        'SERIES': 'SERIES',
         'RELIGION': 'RELIGION',
-        'SKITS': 'SKITS',
         'LIVE': 'LIVE',
         'SHORTS': 'SHORTS',
         'SPORTS': 'SPORTS',
@@ -51,7 +55,12 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
       };
 
       const categoryName = categoryMap[tab];
-      if (categoryName && tab !== 'CATEGORIES') {
+      if (categoryName) {
+        // Special handling for LIVE category - use enhanced live category screen
+        if (categoryName === 'LIVE') {
+          navigation.navigate('EnhancedLiveCategoryScreen', { category: categoryName });
+          return;
+        }
         navigation.navigate('SimpleCategoryScreen', { category: categoryName });
         return;
       }
@@ -72,12 +81,19 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
         <Searchbar
           placeholder="Search movies, series..."
           placeholderTextColor={colors.textMuted}
-          onChangeText={() => {}}
-          value=""
+          onChangeText={(text) => {
+            setSearchQuery(text);
+            onSearchQueryChange?.(text);
+          }}
+          value={searchQuery}
           style={[styles.searchBar, { backgroundColor: colors.surface }]}
           inputStyle={[styles.searchInput, { color: colors.text }]}
           iconColor={colors.text}
-          onIconPress={() => setIsSearchFocused(false)}
+          onIconPress={() => {
+            setIsSearchFocused(false);
+            setSearchQuery('');
+            onSearchQueryChange?.('');
+          }}
           autoFocus
         />
       </View>
@@ -96,13 +112,13 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             onPress={() => setIsSearchFocused(true)}
             style={styles.actionButton}
           >
-            <Icon name="search" size={24} color={colors.text} />
+            <Icon name={ICONS.SEARCH} size={24} color={colors.text} />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => navigation?.navigate('Main', { screen: 'ProfileStack', params: { screen: 'Notifications' } })}
             style={styles.actionButton}
           >
-            <Icon name="notifications" size={24} color={colors.text} />
+            <Icon name={ICONS.BELL} size={24} color={colors.text} />
           </TouchableOpacity>
         </View>
       </View>
@@ -157,6 +173,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.md,
     zIndex: 1001,
+    marginTop: 0
+    , // Move closer to status bar
   },
   logoContainer: {
     flex: 1,
@@ -180,7 +198,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: '#2A2A2A',
     justifyContent: 'center',
-    height: 26,
+    height: 25,
   },
   tab: {
     marginRight: Spacing.lg,
